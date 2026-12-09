@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Discrimination between faults and legitimate changes (AUC). Temporal evidence $\log\mathrm{BF}_n$ after $n$ blocks, the same evidence with a common residual variance after 10 blocks (ablation), and spatial evidence $S$. Out-of-sample; 3W without re-tuning (well-level bootstrap 95\% intervals: $n=5$: [0.28, 0.71], $n=10$: [0.44, 0.90], $n=20$: [0.76, 0.97]).}\label{tab:auc}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Temporal, $n=$} & Common & \\
+\cmidrule(lr){3-5}
+Data & Fault type & 5 & 10 & 20 & $n{=}10$ & $S$ \\
+\midrule
+TEP & Abrupt & 0.63 & 0.72 & 0.75 & 0.70 & 0.70 \\
+TEP & Progressive & 0.76 & 0.92 & 1.00 & 0.45 & 0.51 \\
+TEP & Sticking valve & 0.91 & 0.93 & 0.93 & 0.91 & 0.81 \\
+3W & Progressive & 0.56 & 0.72 & 0.89 & 0.18 & 0.43 \\
+\bottomrule
+\end{tabular*}
+\end{table}

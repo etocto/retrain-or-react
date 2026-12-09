@@ -1,0 +1,55 @@
+Cargando V4_corregida...
+Escalas estimadas en TEP-entrenamiento: a(BRP-T) = 0.0963; a(BRP-TS) = 0.1030, c(BRP-TS) = 0.5768
+Calibración lista (6 s)
+Robustez lista (16 s)
+
+Calibración en TEP-prueba (pi0 = 0.2): Brier y ECE por número de bloques
+                        brier                           ece            
+evidencia   V4 sin recalibrar recalibrada V4 sin recalibrar recalibrada
+politica n                                                             
+P6       0             0.1789      0.1789            0.0002      0.0002
+         5             0.1492      0.1540            0.1218      0.0718
+         10            0.1794      0.1348            0.1786      0.1033
+         20            0.1507      0.0999            0.1566      0.0649
+P7       0             0.1729      0.1725            0.0587      0.0403
+         5             0.1256      0.1417            0.1040      0.0683
+         10            0.1695      0.1232            0.1779      0.1143
+         20            0.1504      0.0871            0.1542      0.0591
+
+Banda alrededor de p* (kappa = 10): probabilidad predicha frente a frecuencia observada
+        evidencia politica  n  banda_pstar_k10_pred  banda_pstar_k10_obs  banda_pstar_k10_peso
+V4 sin recalibrar       P6  0                   NaN                  NaN                 0.000
+V4 sin recalibrar       P6  5                 0.124                0.213                 0.239
+V4 sin recalibrar       P6 10                 0.094                0.500                 0.068
+V4 sin recalibrar       P6 20                 0.129                1.000                 0.012
+V4 sin recalibrar       P7  0                 0.136                0.188                 0.328
+V4 sin recalibrar       P7  5                 0.103                0.089                 0.233
+V4 sin recalibrar       P7 10                 0.108                0.812                 0.077
+V4 sin recalibrar       P7 20                 0.110                1.000                 0.009
+      recalibrada       P6  0                   NaN                  NaN                 0.000
+      recalibrada       P6  5                 0.129                0.098                 0.593
+      recalibrada       P6 10                 0.136                0.123                 0.648
+      recalibrada       P6 20                 0.107                0.133                 0.531
+      recalibrada       P7  0                 0.169                0.174                 0.317
+      recalibrada       P7  5                 0.124                0.109                 0.655
+      recalibrada       P7 10                 0.125                0.068                 0.642
+      recalibrada       P7 20                 0.096                0.102                 0.438
+
+Robustez (peor caso / media / celdas ganadas):
+                                        arrep_max                   arrep_medio                celdas_ganadas            
+version                         V4 sin recalibrar recalibrada V4 sin recalibrar recalibrada V4 sin recalibrar recalibrada
+grupo         conjunto politica                                                                                          
+monitor_comun 3W       P5                  0.3692      0.3692            0.1128      0.1128               0.0         0.0
+                       P6                  0.2283      0.1152            0.0151      0.0049              10.0        10.0
+                       P7                  0.4623      0.2942            0.0860      0.0512               0.0         0.0
+              TEP-test P5                  0.3185      0.2430            0.0567      0.0384               5.0         5.0
+                       P6                  0.2613      0.2666            0.0255      0.0398               1.0         0.0
+                       P7                  0.1154      0.1419            0.0067      0.0123               7.0         5.0
+todas         3W       P5                  0.8027      0.8027            0.3525      0.3525               0.0         0.0
+                       P6                  0.6059      0.6059            0.2354      0.2246              10.0        10.0
+                       P7                  0.6059      0.6059            0.3089      0.2724               0.0         0.0
+              TEP-test P5                  0.3185      0.2430            0.0567      0.0384               5.0         5.0
+                       P6                  0.2613      0.2666            0.0255      0.0398               1.0         0.0
+                       P7                  0.1154      0.1419            0.0067      0.0123               7.0         5.0
+
+Listo en 0.3 min. Archivos en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/03_resultados/05_revision/calibracion_bf

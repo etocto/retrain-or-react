@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{Decision layer on a common monitor: all policies use the same static PCA monitor and differ only in the action after the alarm (regret over the 35 cells, \%). PR retrains on every alarm. 3W: transfer without re-tuning.}\label{tab:common}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{TEP test} & \multicolumn{3}{c}{3W wells} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & Max & Mean & Won & Max & Mean & Won \\
+\midrule
+P0 Static & 256.8 & 35.1 & 19 & 281.2 & 35.2 & 22 \\
+PR Retrain on alarm & 322.9 & 113.8 & 0 & 210.1 & 69.0 & 13 \\
+P4 ADWIN retrain & 134.4 & 45.3 & 3 & 281.0 & 61.3 & 0 \\
+P5 Contribution $S$ & 31.9 & 5.7 & 5 & 36.9 & 11.3 & 0 \\
+P6 BRP-T & 26.1 & 2.6 & 1 & 22.8 & 1.5 & 0 \\
+P7 BRP-TS & 11.5 & 0.7 & 7 & 46.2 & 8.6 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\caption{Stress tests outside the hypotheses (Tennessee Eastman test runs). Faults injected on three sensors with magnitude $k$ (reference standard deviations at the end of the episode): fraction detected and fraction retrained on (masked), averaged over the 35 cells (\%). In the last two rows the event is a legitimate change, and retraining is the correct action.}\label{tab:stress}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Scenario & $k$ & Detected & P4 & P5 & P6 & P7 \\
+\midrule
+Legit. change + sensor drift & 3 & 97 & 78 & 38 & 36 & 41 \\
+Legit. change + sensor drift & 6 & 100 & 77 & 39 & 38 & 42 \\
+Legit. change alone (control) & 0 & 81 & 76 & 31 & 31 & 34 \\
+Smooth sensor drift & 3 & 98 & 100 & 46 & 30 & 41 \\
+Smooth sensor drift & 6 & 100 & 99 & 43 & 32 & 40 \\
+Sensor noise increase & 3 & 70 & 96 & 26 & 20 & 17 \\
+Sensor noise increase & 6 & 85 & 97 & 28 & 24 & 19 \\
+\bottomrule
+\end{tabular*}
+\end{table}

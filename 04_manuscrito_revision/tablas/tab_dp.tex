@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{Thresholds selected by grid search on the training cost (one pair per cell) versus thresholds derived by backward induction (one problem per $\kappa$, no search), $\eta=1$. Worst-case / mean regret (\%). Uncalibrated: the raw Bayes factor ($a=c=1$) is used in the dynamic programme.}\label{tab:dp}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{TEP test} & \multicolumn{2}{c}{3W, common monitor} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Thresholds & Max & Mean & Max & Mean \\
+\midrule
+P6 BRP-T, grid & 15.0 & 1.7 & 22.8 & 1.5 \\
+P6 BRP-T, derived & 16.4 & 3.9 & 18.9 & 4.8 \\
+P6, derived, uncalibrated BF & 81.3 & 24.6 & 113.0 & 33.8 \\
+P7 BRP-TS, grid & 11.5 & 0.6 & 46.2 & 8.6 \\
+P7 BRP-TS, derived & 14.4 & 3.6 & 57.4 & 9.2 \\
+P7, derived, uncalibrated BF & 58.0 & 20.7 & 100.3 & 38.2 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

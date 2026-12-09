@@ -1,0 +1,95 @@
+PT2, versión V4_corregida. Cargando y calibrando...
+  log BF_n (condicional en z_1 = False) listo
+  log BF_n (condicional en z_1 = True) listo
+  d_F = 0.9378, d_D = 0.7697 (5 s)
+
+=== subtipos ===
+ kappa  pi0 conjunto                tipo politica   n  costo_medio  intervenir  reentrenar  sin_alarma
+    10  0.1       3W  3W normal segments       P0   8        1.200       1.000       0.000       0.000
+    10  0.1       3W       fault gradual       P0  57        5.360       0.912       0.000       0.088
+    10  0.1 TEP-test       fault abrupta       P0 200        8.587       0.830       0.000       0.170
+    10  0.1 TEP-test       fault gradual       P0  40        1.976       1.000       0.000       0.000
+    10  0.1 TEP-test       fault valvula       P0  40        1.122       1.000       0.000       0.000
+    10  0.1 TEP-test     mode transition       P0   8        1.200       1.000       0.000       0.000
+    10  0.1 TEP-test set-point ramp 10 h       P0  22        1.200       1.000       0.000       0.000
+    10  0.1 TEP-test set-point ramp 20 h       P0  22        0.873       0.727       0.000       0.273
+    10  0.1 TEP-test set-point ramp 30 h       P0  22        0.927       0.773       0.000       0.227
+    10  0.1 TEP-test set-point ramp 40 h       P0  22        0.873       0.727       0.000       0.273
+    10  0.1 TEP-test      set-point step       P0  22        0.873       0.727       0.000       0.273
+    10  0.1       3W  3W normal segments       P4   8        1.200       1.000       0.000       0.000
+    10  0.1       3W       fault gradual       P4  57        7.911       0.456       0.544       0.000
+    10  0.1 TEP-test       fault abrupta       P4 200       10.819       0.340       0.625       0.035
+    10  0.1 TEP-test       fault gradual       P4  40        7.885       0.400       0.600       0.000
+    10  0.1 TEP-test       fault valvula       P4  40        4.583       0.650       0.350       0.000
+    10  0.1 TEP-test     mode transition       P4   8        1.075       0.875       0.125       0.000
+    10  0.1 TEP-test set-point ramp 10 h       P4  22        0.700       0.500       0.500       0.000
+    10  0.1 TEP-test set-point ramp 20 h       P4  22        0.473       0.273       0.727       0.000
+    10  0.1 TEP-test set-point ramp 30 h       P4  22        0.291       0.091       0.909       0.000
+    10  0.1 TEP-test set-point ramp 40 h       P4  22        0.291       0.091       0.909       0.000
+    10  0.1 TEP-test      set-point step       P4  22        0.391       0.227       0.591       0.182
+    10  0.1       3W  3W normal segments       P5   8        0.950       0.750       0.250       0.000
+    10  0.1       3W       fault gradual       P5  57        8.342       0.614       0.298       0.088
+    10  0.1 TEP-test       fault abrupta       P5 200       10.487       0.640       0.190       0.170
+    10  0.1 TEP-test       fault gradual       P5  40        5.976       0.600       0.400       0.000
+    10  0.1 TEP-test       fault valvula       P5  40        1.372       0.975       0.025       0.000
+    10  0.1 TEP-test     mode transition       P5   8        1.200       1.000       0.000       0.000
+    10  0.1 TEP-test set-point ramp 10 h       P5  22        0.745       0.545       0.455       0.000
+    10  0.1 TEP-test set-point ramp 20 h       P5  22        0.464       0.318       0.409       0.273
+    10  0.1 TEP-test set-point ramp 30 h       P5  22        0.291       0.136       0.636       0.227
+    10  0.1 TEP-test set-point ramp 40 h       P5  22        0.282       0.136       0.591       0.273
+    10  0.1 TEP-test      set-point step       P5  22        0.873       0.727       0.000       0.273
+    10  0.1       3W  3W normal segments       P6   8        1.220       1.000       0.000       0.000
+    10  0.1       3W       fault gradual       P6  57        6.060       0.895       0.018       0.088
+    10  0.1 TEP-test       fault abrupta       P6 200       11.475       0.680       0.150       0.170
+    10  0.1 TEP-test       fault gradual       P6  40        2.999       1.000       0.000       0.000
+    10  0.1 TEP-test       fault valvula       P6  40        1.672       1.000       0.000       0.000
+    10  0.1 TEP-test     mode transition       P6   8        0.400       0.000       1.000       0.000
+    10  0.1 TEP-test set-point ramp 10 h       P6  22        0.663       0.318       0.682       0.000
+    10  0.1 TEP-test set-point ramp 20 h       P6  22        0.366       0.091       0.636       0.273
+    10  0.1 TEP-test set-point ramp 30 h       P6  22        0.645       0.409       0.364       0.227
+    10  0.1 TEP-test set-point ramp 40 h       P6  22        0.627       0.409       0.318       0.273
+    10  0.1 TEP-test      set-point step       P6  22        0.369       0.091       0.636       0.273
+    10  0.1       3W  3W normal segments       P7   8        0.908       0.625       0.375       0.000
+    10  0.1       3W       fault gradual       P7  57       10.185       0.596       0.316       0.088
+    10  0.1 TEP-test       fault abrupta       P7 200       11.999       0.640       0.190       0.170
+    10  0.1 TEP-test       fault gradual       P7  40        3.153       1.000       0.000       0.000
+    10  0.1 TEP-test       fault valvula       P7  40        1.732       1.000       0.000       0.000
+    10  0.1 TEP-test     mode transition       P7   8        0.400       0.000       1.000       0.000
+    10  0.1 TEP-test set-point ramp 10 h       P7  22        0.627       0.273       0.727       0.000
+    10  0.1 TEP-test set-point ramp 20 h       P7  22        0.291       0.000       0.727       0.273
+    10  0.1 TEP-test set-point ramp 30 h       P7  22        0.425       0.136       0.636       0.227
+    10  0.1 TEP-test set-point ramp 40 h       P7  22        0.366       0.091       0.636       0.273
+    10  0.1 TEP-test      set-point step       P7  22        0.405       0.136       0.591       0.273
+particion variables_setpoint modos_destino duraciones_rampa_h  episodios
+     test           5 6 8 11           2 4      0 10 20 30 40        118
+    train      1 2 7 9 10 12           3 5      0 10 20 30 40        182
+      val                3 4             6      0 10 20 30 40         63
+  (11 s)
+
+=== ruido ===
+    ruido gaussiano: listo
+    ruido t5: listo
+    ruido t3: listo
+    ruido ar2: listo
+    ruido heterocedastico_creciente: listo
+    ruido heterocedastico_decreciente: listo
+ conjunto  clase  trayectorias  frac_shapiro_rechaza_5pct  frac_ljungbox_tras_AR1_rechaza_5pct  frac_prefiere_AR2_por_BIC  mediana_var2mitad_sobre_var1mitad
+       3W deriva             8                      0.250                                0.125                      0.375                              0.669
+       3W  falla            50                      0.280                                0.280                      0.400                              0.536
+ TEP-test deriva            95                      0.221                                0.274                      0.484                              0.358
+ TEP-test  falla           246                      0.317                                0.423                      0.504                              0.569
+TEP-train deriva           144                      0.188                                0.500                      0.549                              0.620
+TEP-train  falla           363                      0.306                                0.441                      0.554                              0.506
+ clase     n  asimetria  curtosis_exceso
+ falla 13165     -0.396            0.391
+deriva  4938     -0.232            0.229
+                      ruido  auc_n5  brier_n5_pi0.5  auc_n10  brier_n10_pi0.5  auc_n20  brier_n20_pi0.5
+                  gaussiano   0.919           0.116    0.970            0.070    0.994            0.028
+                         t5   0.904           0.124    0.944            0.096    0.980            0.054
+                         t3   0.885           0.139    0.917            0.141    0.949            0.125
+                        ar2   0.922           0.113    0.966            0.074    0.994            0.030
+  heterocedastico_creciente   0.922           0.116    0.967            0.081    0.994            0.029
+heterocedastico_decreciente   0.914           0.122    0.966            0.079    0.993            0.032
+  (40 s)
+
+Listo en 0.7 min. Archivos en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/03_resultados/05_revision/pt2/V4_corregida

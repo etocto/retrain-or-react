@@ -1,0 +1,14 @@
+cifra,valor
+exceso_limite_box_TEP_media,0.07348574821852731
+exceso_limite_box_TEP_p25,0.05
+exceso_limite_box_TEP_mediana,0.065
+exceso_limite_box_TEP_p75,0.0875
+exceso_limite_cv_TEP_media,0.010975851148060174
+TEP_cambios_sin_Nmin_post_transicion_en_horizonte,0.6734006734006734
+TEP_cambios_con_alarma_evaluados,297.0
+TEP_test_cambios_sin_Nmin,0.7578947368421053
+TEP_test_cambios_con_alarma,95.0
+3W_factor_reescalado_min,0.04647816014156688
+3W_factor_reescalado_max,0.21268977781717896
+3W_varianza_menor_veces_min,4.7016834107540735
+3W_varianza_menor_veces_max,21.515481614464093

@@ -1,0 +1,13 @@
+grupo,n_epis,marca_verosimilitud_n10,marca_residuo_n10,marca_verosimilitud_n20,marca_residuo_n20
+TEP-train (referencia),509,0.011787819253438114,0.011787819253438114,0.011787819253438114,0.011787819253438114
+3W deriva,8,0.0,0.0,0.0,0.0
+3W falla,52,0.0,0.0,0.0,0.0
+TEP-test deriva,95,0.0,0.0,0.0,0.0
+TEP-test falla,246,0.028455284552845527,0.016260162601626018,0.016260162601626018,0.012195121951219513
+estrés cambio_mas_deriva k=3,115,0.0,0.0,0.0,0.0
+estrés cambio_mas_deriva k=6,118,0.0,0.0,0.0,0.0
+estrés control_sin_falla k=0,95,0.0,0.0,0.0,0.0
+estrés deriva_sensor k=3,59,0.0,0.0,0.0,0.0
+estrés deriva_sensor k=6,60,0.0,0.0,0.0,0.0
+estrés ruido_sensor k=3,42,0.0,0.0,0.0,0.0
+estrés ruido_sensor k=6,51,0.0,0.0,0.0,0.0

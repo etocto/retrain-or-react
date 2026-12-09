@@ -1,0 +1,147 @@
+B1: 960 episodios del CSTR. Simulando políticas con el monitor PCA (04_politicas)...
+  listo (13 s); L = 10, componentes (mediana) = 6
+  calibración nativa: d_F = 0.970, d_D = 0.883; escalas a(BRP-T) = -0.019, a(BRP-TS) = -0.022, c = 1.299
+  calibración transferida (TEP): d_F = 0.938, d_D = 0.770
+  monitor KPCA listo (30 s)
+  mapa de 35 celdas...
+    kappa = 1 listo
+    kappa = 2 listo
+    kappa = 5 listo
+    kappa = 10 listo
+    kappa = 20 listo
+    kappa = 50 listo
+    kappa = 100 listo
+
+Detección (monitor estático), retardo de la alarma y AUC del log BF en CSTR-prueba:
+                monitor  clase                tipo   n  deteccion  retardo_min_mediana  auc_n5  auc_n10  auc_n20  auc_S
+                    PCA  falla         catalizador  30      1.000                154.0   0.656    0.706    0.725  0.565
+                    PCA  falla            deriva_T  30      1.000                 89.5   0.461    0.471    0.525  0.672
+                    PCA  falla       ensuciamiento  30      1.000                170.0   0.461    0.467    0.649  0.596
+                    PCA deriva           grado_CAA  40      0.750                204.0     NaN      NaN      NaN    NaN
+                    PCA deriva             prod_FA  40      0.950                 53.5     NaN      NaN      NaN    NaN
+                    PCA  falla             sesgo_T  30      1.000                  2.0   0.473    0.474    0.376  0.817
+                    PCA  falla            sesgo_T0  30      0.933                 21.5   0.333    0.319    0.431  0.676
+                    PCA deriva                sp_T  80      0.988                 67.0     NaN      NaN      NaN    NaN
+                    PCA normal            ARL0_min 564    388.298                  NaN     NaN      NaN      NaN    NaN
+                    PCA      - componentes_mediana 960      6.000                  NaN     NaN      NaN      NaN    NaN
+KPCA (Lee et al., 2004)  falla         catalizador  30      1.000                100.5   0.747    0.855    0.876    NaN
+KPCA (Lee et al., 2004)  falla            deriva_T  30      1.000                 78.5   0.438    0.528    0.515    NaN
+KPCA (Lee et al., 2004)  falla       ensuciamiento  30      1.000                217.0   0.689    0.708    0.801    NaN
+KPCA (Lee et al., 2004) deriva           grado_CAA  40      0.950                195.0     NaN      NaN      NaN    NaN
+KPCA (Lee et al., 2004) deriva             prod_FA  40      1.000                  4.0     NaN      NaN      NaN    NaN
+KPCA (Lee et al., 2004)  falla             sesgo_T  30      1.000                  2.0   0.650    0.658    0.695    NaN
+KPCA (Lee et al., 2004)  falla            sesgo_T0  30      0.967                  2.0   0.496    0.501    0.525    NaN
+KPCA (Lee et al., 2004) deriva                sp_T  80      0.988                 85.0     NaN      NaN      NaN    NaN
+KPCA (Lee et al., 2004) normal            ARL0_min 201   1089.552                  NaN     NaN      NaN      NaN    NaN
+KPCA (Lee et al., 2004)      - componentes_mediana 960     22.000                  NaN     NaN      NaN      NaN    NaN
+
+Robustez en CSTR-prueba (peor caso / media del arrepentimiento, celdas ganadas):
+                                        arrep_max  arrep_medio  celdas_ganadas
+calibracion     grupo         politica                                        
+nativa          monitor_comun P0           2.7659       0.3744            17.0
+                              P4           2.1361       0.6503            10.0
+                              P5           0.1463       0.0202             8.0
+                              P6           0.2008       0.0390             0.0
+                              P6-PD        0.2008       0.0390             0.0
+                              P7           0.1044       0.0196             7.0
+                              P7-PD        0.1038       0.0165             6.0
+                              PR           3.5350       1.1373             0.0
+                todas         P0           2.8713       0.3822             1.0
+                              P1           4.0277       1.3167             2.0
+                              P2           1.5242       0.3873             0.0
+                              P3           2.5121       0.3384            16.0
+                              P4           2.1953       0.6627            10.0
+                              P5           0.1463       0.0255             6.0
+                              P6           0.2008       0.0442             0.0
+                              P6-PD        0.2008       0.0442             0.0
+                              P7           0.1044       0.0246             6.0
+                              P7-PD        0.1038       0.0215             5.0
+                              PR           3.6206       1.1542             0.0
+nativa_KPCA     monitor_comun P0           2.8842       0.3549            24.0
+                              P4           2.8851       0.3639             0.0
+                              P6           0.0000       0.0000             0.0
+                              PR           4.3843       1.2492            11.0
+transferida_TEP monitor_comun P0           2.7554       0.3638            17.0
+                              P4           2.1361       0.6557             7.0
+                              P5           0.1236       0.0347             6.0
+                              P6           0.5622       0.0576             0.0
+                              P7           0.5334       0.0963             1.0
+                              PR           3.5350       1.1274             5.0
+                todas         P0           3.1258       0.3820             4.0
+                              P1           4.9979       1.7245             2.0
+                              P2           1.6906       0.7254             2.0
+                              P3           2.7429       0.3377            15.0
+                              P4           2.1953       0.6726             7.0
+                              P5           0.1236       0.0438             5.0
+                              P6           0.5622       0.0669             0.0
+                              P7           0.5637       0.1060             1.0
+                              PR           3.6206       1.1481             0.0
+
+Celda kappa = 10, pi0 = 0.2:
+    calibracion politica      J  enmascaramiento  interv_falsa  no_detectada  retardo_h
+         nativa       P0 1.6379           0.0000        0.9188        0.0133     1.5750
+         nativa       P1 3.1055           0.9000        0.0000        0.1000        NaN
+         nativa       P2 1.7462           0.0000        0.6188        0.0933     1.5000
+         nativa       P3 1.6410           0.0000        0.9188        0.0200     1.4000
+         nativa       P4 2.2115           0.7800        0.1438        0.0000     0.0333
+         nativa       P5 1.6012           0.0200        0.8312        0.0133     1.4667
+         nativa       PR 2.8807           0.9867        0.0000        0.0133        NaN
+         nativa       P6 1.6379           0.0000        0.9188        0.0133     1.5750
+         nativa       P7 1.6329           0.0000        0.9125        0.0133     1.5750
+         nativa    P6-PD 1.6379           0.0000        0.9188        0.0133     1.5750
+         nativa    P7-PD 1.6329           0.0000        0.9125        0.0133     1.5750
+transferida_TEP       P0 1.6379           0.0000        0.9188        0.0133     1.5750
+transferida_TEP       P1 3.7324           0.7800        0.0000        0.2200        NaN
+transferida_TEP       P2 1.7462           0.0000        0.6188        0.0933     1.5000
+transferida_TEP       P3 1.6410           0.0000        0.9188        0.0200     1.4000
+transferida_TEP       P4 2.2811           0.7400        0.2438        0.0000     0.0333
+transferida_TEP       P5 1.7657           0.2000        0.6062        0.0133     1.3000
+transferida_TEP       PR 2.8807           0.9867        0.0000        0.0133        NaN
+transferida_TEP       P6 1.6379           0.0000        0.9188        0.0133     1.5750
+transferida_TEP       P7 1.5957           0.0467        0.7688        0.0133     1.3833
+    nativa_KPCA       P0 1.5828           0.0000        0.9812        0.0067     1.2667
+    nativa_KPCA       PR 2.7867           0.9933        0.0000        0.0067        NaN
+    nativa_KPCA       P4 1.5939           0.0067        0.9812        0.0067     1.2667
+    nativa_KPCA       P6 1.5828           0.0000        0.9812        0.0067     1.2667
+
+Celda kappa = 10, pi0 = 0.1:
+    calibracion politica      J  enmascaramiento  interv_falsa  no_detectada  retardo_h
+         nativa       P0 1.3702           0.0000        0.9188        0.0133     1.5750
+         nativa       P1 1.6341           0.9000        0.0000        0.1000        NaN
+         nativa       P2 1.2679           0.0000        0.6188        0.0933     1.5000
+         nativa       P3 1.3816           0.0000        0.9188        0.0200     1.4000
+         nativa       P4 1.2279           0.7800        0.1062        0.0000     0.0333
+         nativa       P5 1.2778           0.2067        0.6000        0.0133     1.2833
+         nativa       PR 1.5322           0.9867        0.0000        0.0133        NaN
+         nativa       P6 1.3702           0.0000        0.9188        0.0133     1.5750
+         nativa       P7 1.2887           0.2200        0.5875        0.0133     1.3167
+         nativa    P6-PD 1.3702           0.0000        0.9188        0.0133     1.5750
+         nativa    P7-PD 1.2830           0.2267        0.5750        0.0133     1.3000
+transferida_TEP       P0 1.3702           0.0000        0.9188        0.0133     1.5750
+transferida_TEP       P1 1.9810           0.7800        0.0000        0.2200        NaN
+transferida_TEP       P2 1.2679           0.0000        0.6188        0.0933     1.5000
+transferida_TEP       P3 1.3816           0.0000        0.9188        0.0200     1.4000
+transferida_TEP       P4 1.3624           0.7400        0.2438        0.0000     0.0333
+transferida_TEP       P5 1.3023           0.4800        0.3062        0.0133     0.5500
+transferida_TEP       PR 1.5322           0.9867        0.0000        0.0133        NaN
+transferida_TEP       P6 1.5582           0.0600        0.9125        0.0133     2.0333
+transferida_TEP       P7 1.9345           0.5867        0.3812        0.0133     0.8333
+    nativa_KPCA       P0 1.3801           0.0000        0.9812        0.0067     1.2667
+    nativa_KPCA       PR 1.4915           0.9933        0.0000        0.0067        NaN
+    nativa_KPCA       P4 1.3857           0.0067        0.9812        0.0067     1.2667
+    nativa_KPCA       P6 1.3801           0.0000        0.9812        0.0067     1.2667
+
+Desglose por tipo de evento (celda ambigua, calibración nativa; fracciones):
+                     enmascarada                        interv_falsa                        
+politica                      P4    P5   P6    P7 P7-PD           P4    P5    P6    P7 P7-PD
+clase  tipo_cstr                                                                            
+deriva grado_CAA            0.00  0.00  0.0  0.00  0.00         0.02  0.57  0.75  0.55  0.52
+       prod_FA              0.00  0.00  0.0  0.00  0.00         0.25  0.43  0.95  0.40  0.40
+       sp_T                 0.00  0.00  0.0  0.00  0.00         0.08  0.70  0.99  0.70  0.69
+falla  catalizador          0.97  0.33  0.0  0.33  0.33         0.00  0.00  0.00  0.00  0.00
+       deriva_T             0.87  0.13  0.0  0.20  0.20         0.00  0.00  0.00  0.00  0.00
+       ensuciamiento        0.97  0.27  0.0  0.27  0.30         0.00  0.00  0.00  0.00  0.00
+       sesgo_T              0.47  0.10  0.0  0.10  0.10         0.00  0.00  0.00  0.00  0.00
+       sesgo_T0             0.63  0.20  0.0  0.20  0.20         0.00  0.00  0.00  0.00  0.00
+
+Listo en 1.4 min. Archivos en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/03_resultados/05_revision/b1_cstr/evaluacion

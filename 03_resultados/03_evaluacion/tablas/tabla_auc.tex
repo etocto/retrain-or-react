@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Discrimination between faults and legitimate drift (AUC) of the temporal evidence $\log\mathrm{BF}_n$ after $n$ blocks, of the same evidence with a common residual variance (ablation), and of the spatial evidence $S$. Out-of-sample; 3W without re-tuning.}
+\label{tab:auc}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Data & Fault type vs drift & $n_F$ / $n_D$ & $n=5$ & $n=10$ & $n=20$ & $n=10$, common var. & Spatial $S$ \\
+\midrule
+TEP test & abrupt & 166 / 95 & 0.63 & 0.72 & 0.75 & 0.70 & 0.70 \\
+TEP test & progressive & 40 / 95 & 0.76 & 0.92 & 1.00 & 0.45 & 0.51 \\
+TEP test & sticking valve & 40 / 95 & 0.91 & 0.93 & 0.93 & 0.91 & 0.81 \\
+3W & progressive & 52 / 8 & 0.56 & 0.72 & 0.89 & 0.18 & 0.43 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

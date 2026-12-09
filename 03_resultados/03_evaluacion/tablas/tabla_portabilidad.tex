@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Portability to 3W ($\kappa=10$, $\pi_0=0.2$). Transferred: calibrated on Tennessee Eastman only. Label-free recalibration: residual variances of BRP rescaled with the unlabelled post-alarm trajectories of the other wells (leave-wells-out); it only affects P6 and P7. Regret relative to the best calibration chosen with hindsight on 3W.}
+\label{tab:portability}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & $J$ transferred & Regret & $J$ label-free recal. & Regret (recal.) & $J$ hindsight \\
+\midrule
+P0 Static & 2.03 & 0.0\% & 2.03 & 0.0\% & 2.03 \\
+P1 Always adapt & 6.46 & 0.0\% & 6.46 & 0.0\% & 6.46 \\
+P2 Freeze on alarm & 7.06 & 20.8\% & 7.06 & 20.8\% & 5.84 \\
+P3 MWPCA (N) & 1.69 & 0.0\% & 1.69 & 0.0\% & 1.69 \\
+P4 ADWIN retrain & 2.54 & 6.8\% & 2.54 & 6.8\% & 2.38 \\
+P5 Contribution (S) & 2.18 & 7.2\% & 2.18 & 7.2\% & 2.03 \\
+P6 BRP-T & 2.03 & 0.0\% & 2.03 & 0.0\% & 2.03 \\
+P7 BRP-TS & 2.21 & 8.2\% & 2.21 & 8.2\% & 2.05 \\
+\bottomrule
+\end{tabular}
+\end{table}

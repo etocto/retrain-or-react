@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\caption{Robustness over the 35 cells of the map $\kappa\times\pi_0$: maximum and mean regret relative to the best policy of each cell (\%), and cells in which each policy is best. $\eta$: cost of waiting for a signalled fault relative to an undetected one (all policies re-calibrated for each $\eta$). 3W: transfer without re-tuning; recal.: label-free rescaling of the residual variances only (\cref{sec:portability}). Each policy uses its own monitor; \cref{tab:common} isolates the decision layer.}\label{tab:robustness}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Tennessee Eastman, test} & \multicolumn{3}{c}{3W wells} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+ & \multicolumn{3}{c}{$\eta=1$ (base)} & $\eta=0.5$ & $\eta=0.25$ & & & recal. \\
+\cmidrule(lr){2-4}
+Policy & Max & Mean & Won & Max & Max & Max & Mean & Max \\
+\midrule
+P0 Static & 256.8 & 35.1 & 19 & 263.0 & 271.4 & 281.2 & 57.2 & 281.2 \\
+P1 Always adapt & 387.0 & 144.1 & 0 & 356.9 & 343.4 & 982.3 & 369.3 & 982.3 \\
+P2 Recursive (freeze) & 214.2 & 47.8 & 0 & 216.1 & 221.7 & 726.1 & 354.4 & 726.1 \\
+P3 MWPCA & 325.5 & 53.8 & 0 & 331.9 & 341.5 & 305.3 & 46.6 & 305.3 \\
+P4 ADWIN retrain & 134.4 & 45.3 & 3 & 137.1 & 139.4 & 281.0 & 93.2 & 281.0 \\
+P5 Contribution $S$ & 31.9 & 5.7 & 5 & 40.5 & 45.2 & 80.3 & 35.3 & 80.3 \\
+P6 BRP-T & 26.1 & 2.6 & 1 & 15.7 & 16.1 & 60.6 & 23.5 & 60.6 \\
+P7 BRP-TS & 11.5 & 0.7 & 7 & 8.7 & 4.1 & 60.6 & 30.9 & 62.5 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

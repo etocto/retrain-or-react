@@ -1,0 +1,4 @@
+particion,variables_setpoint,modos_destino,duraciones_rampa_h,episodios
+test,5 6 8 11,2 4,0 10 20 30 40,118
+train,1 2 7 9 10 12,3 5,0 10 20 30 40,182
+val,3 4,6,0 10 20 30 40,63

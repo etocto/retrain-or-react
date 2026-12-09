@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article."
+title: "Retrain or react? Code and data"
+type: software
+version: "v1.0-rev1"
+repository-code: "https://github.com/etocto/retrain-or-react"
+license: MIT
+authors:
+  - family-names: "Tocto Cano"
+    given-names: "Esteban"
+    orcid: "https://orcid.org/0000-0003-4729-4192"
+    affiliation: "Universidad Peruana Unión"
+  - family-names: "Condori-Coaquira"
+    given-names: "Angel Rosendo"
+    orcid: "https://orcid.org/0000-0003-4681-4272"
+  - family-names: "Coaquira Tuco"
+    given-names: "Carlos Mediver"
+    orcid: "https://orcid.org/0000-0002-0845-0415"
+  - family-names: "López-Gonzales"
+    given-names: "Javier Linkolk"
+    orcid: "https://orcid.org/0000-0003-0847-0552"
+preferred-citation:
+  type: article
+  title: "Retrain or react? A Bayes-risk decision layer for the retraining dilemma in data-driven process monitoring"
+  journal: "Journal of Process Control"
+  status: submitted
+  authors:
+    - family-names: "Tocto Cano"
+      given-names: "Esteban"
+    - family-names: "Condori-Coaquira"
+      given-names: "Angel Rosendo"
+    - family-names: "Coaquira Tuco"
+      given-names: "Carlos Mediver"
+    - family-names: "López-Gonzales"
+      given-names: "Javier Linkolk"

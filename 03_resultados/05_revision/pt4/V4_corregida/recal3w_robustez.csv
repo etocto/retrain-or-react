@@ -1,0 +1,153 @@
+comparacion,capa_evaluada,politica,arrep_max,arrep_medio,celdas_ganadas
+como_enviado (referencias transferidas),P6_conjunta,P0_transferida,2.811613700821758,0.581108503259021,0
+como_enviado (referencias transferidas),P6_conjunta,P1_transferida,9.822987264161775,3.705374345513665,0
+como_enviado (referencias transferidas),P6_conjunta,P2_transferida,7.261144268435478,3.5608638383447166,0
+como_enviado (referencias transferidas),P6_conjunta,P3_transferida,3.053287033670278,0.4779773277313323,24
+como_enviado (referencias transferidas),P6_conjunta,P4_transferida,2.810113809904734,0.9420176370480979,0
+como_enviado (referencias transferidas),P6_conjunta,P5_transferida,0.8027054773178754,0.35915522851244147,0
+como_enviado (referencias transferidas),P6_conjunta,P6_conjunta,0.6059116855060278,0.21965415568687824,11
+como_enviado (referencias transferidas),P6_solo_escala,P0_transferida,2.811613700821758,0.5717030124140564,0
+como_enviado (referencias transferidas),P6_solo_escala,P1_transferida,9.822987264161775,3.693458865396321,0
+como_enviado (referencias transferidas),P6_solo_escala,P2_transferida,7.261144268435478,3.5437488443150227,0
+como_enviado (referencias transferidas),P6_solo_escala,P3_transferida,3.053287033670278,0.46618854258139014,25
+como_enviado (referencias transferidas),P6_solo_escala,P4_transferida,2.810113809904734,0.932099414189545,0
+como_enviado (referencias transferidas),P6_solo_escala,P5_transferida,0.8027054773178754,0.35251174094363885,0
+como_enviado (referencias transferidas),P6_solo_escala,P6_solo_escala,0.6059116855060278,0.2312540313438844,10
+como_enviado (referencias transferidas),P6_solo_umbrales,P0_transferida,2.811613700821758,0.5710846758240302,0
+como_enviado (referencias transferidas),P6_solo_umbrales,P1_transferida,9.822987264161775,3.6945000666234122,0
+como_enviado (referencias transferidas),P6_solo_umbrales,P2_transferida,7.261144268435478,3.5443302024189327,0
+como_enviado (referencias transferidas),P6_solo_umbrales,P3_transferida,3.053287033670278,0.46387755472601394,22
+como_enviado (referencias transferidas),P6_solo_umbrales,P4_transferida,2.810113809904734,0.9316647231847808,0
+como_enviado (referencias transferidas),P6_solo_umbrales,P5_transferida,0.8027054773178754,0.35288472506975566,0
+como_enviado (referencias transferidas),P6_solo_umbrales,P6_solo_umbrales,0.6059116855060278,0.21307146706307756,13
+como_enviado (referencias transferidas),P6_transferida,P0_transferida,2.811613700821758,0.5717030124140564,0
+como_enviado (referencias transferidas),P6_transferida,P1_transferida,9.822987264161775,3.693458865396321,0
+como_enviado (referencias transferidas),P6_transferida,P2_transferida,7.261144268435478,3.5437488443150227,0
+como_enviado (referencias transferidas),P6_transferida,P3_transferida,3.053287033670278,0.46618854258139014,25
+como_enviado (referencias transferidas),P6_transferida,P4_transferida,2.810113809904734,0.932099414189545,0
+como_enviado (referencias transferidas),P6_transferida,P5_transferida,0.8027054773178754,0.35251174094363885,0
+como_enviado (referencias transferidas),P6_transferida,P6_transferida,0.6059116855060278,0.2354421541319219,10
+como_enviado (referencias transferidas),P7_conjunta,P0_transferida,2.811613700821758,0.5580795428568848,0
+como_enviado (referencias transferidas),P7_conjunta,P1_transferida,9.822987264161775,3.681127024780616,0
+como_enviado (referencias transferidas),P7_conjunta,P2_transferida,7.261144268435478,3.5229309821508084,0
+como_enviado (referencias transferidas),P7_conjunta,P3_transferida,3.053287033670278,0.45000426348610684,25
+como_enviado (referencias transferidas),P7_conjunta,P4_transferida,2.810113809904734,0.9182540134341408,0
+como_enviado (referencias transferidas),P7_conjunta,P5_transferida,0.8027054773178754,0.34517870284862456,0
+como_enviado (referencias transferidas),P7_conjunta,P7_conjunta,0.6059116855060278,0.2413872259052138,10
+como_enviado (referencias transferidas),P7_solo_escala,P0_transferida,2.811613700821758,0.48620540227523157,0
+como_enviado (referencias transferidas),P7_solo_escala,P1_transferida,9.822987264161775,3.6154203377070417,0
+como_enviado (referencias transferidas),P7_solo_escala,P2_transferida,7.261144268435478,3.4127499261950263,0
+como_enviado (referencias transferidas),P7_solo_escala,P3_transferida,3.053287033670278,0.3645019929564448,25
+como_enviado (referencias transferidas),P7_solo_escala,P4_transferida,2.810113809904734,0.8448715548712543,0
+como_enviado (referencias transferidas),P7_solo_escala,P5_transferida,0.8027054773178754,0.3059525920791873,9
+como_enviado (referencias transferidas),P7_solo_escala,P7_solo_escala,0.6059116855060278,0.3010897676792025,1
+como_enviado (referencias transferidas),P7_solo_umbrales,P0_transferida,2.811613700821758,0.5436782919759872,0
+como_enviado (referencias transferidas),P7_solo_umbrales,P1_transferida,9.822987264161775,3.670681681145847,0
+como_enviado (referencias transferidas),P7_solo_umbrales,P2_transferida,7.261144268435478,3.5032427742876977,0
+como_enviado (referencias transferidas),P7_solo_umbrales,P3_transferida,3.053287033670278,0.433248935878997,24
+como_enviado (referencias transferidas),P7_solo_umbrales,P4_transferida,2.810113809904734,0.9038285683646351,0
+como_enviado (referencias transferidas),P7_solo_umbrales,P5_transferida,0.8027054773178754,0.33854460626887256,1
+como_enviado (referencias transferidas),P7_solo_umbrales,P7_solo_umbrales,0.6059116855060278,0.2302889808039208,10
+como_enviado (referencias transferidas),P7_transferida,P0_transferida,2.811613700821758,0.5283832670612288,0
+como_enviado (referencias transferidas),P7_transferida,P1_transferida,9.822987264161775,3.649108138332703,0
+como_enviado (referencias transferidas),P7_transferida,P2_transferida,7.261144268435478,3.473177125971527,0
+como_enviado (referencias transferidas),P7_transferida,P3_transferida,3.053287033670278,0.4131201505918393,25
+como_enviado (referencias transferidas),P7_transferida,P4_transferida,2.810113809904734,0.8876988227247057,0
+como_enviado (referencias transferidas),P7_transferida,P5_transferida,0.8027054773178754,0.3265277666941774,5
+como_enviado (referencias transferidas),P7_transferida,P7_transferida,0.6059116855060278,0.2799982536097273,5
+justa (referencias reajustadas en otros pozos),P6_conjunta,P0_reajustada,2.811613700821758,0.581108503259021,0
+justa (referencias reajustadas en otros pozos),P6_conjunta,P1_reajustada,9.822987264161775,3.652465041893424,0
+justa (referencias reajustadas en otros pozos),P6_conjunta,P2_reajustada,7.261144268435478,3.315894163498295,0
+justa (referencias reajustadas en otros pozos),P6_conjunta,P3_reajustada,2.7697531088648093,0.33440085624656657,24
+justa (referencias reajustadas en otros pozos),P6_conjunta,P4_reajustada,2.8116409715657036,0.8793715054294825,0
+justa (referencias reajustadas en otros pozos),P6_conjunta,P5_reajustada,0.6059116855060278,0.24469394423000612,6
+justa (referencias reajustadas en otros pozos),P6_conjunta,P6_conjunta,0.6059116855060278,0.21965415568687824,5
+justa (referencias reajustadas en otros pozos),P6_solo_escala,P0_reajustada,2.811613700821758,0.5717030124140564,0
+justa (referencias reajustadas en otros pozos),P6_solo_escala,P1_reajustada,9.822987264161775,3.6414698614024426,0
+justa (referencias reajustadas en otros pozos),P6_solo_escala,P2_reajustada,7.261144268435478,3.300705746065445,0
+justa (referencias reajustadas en otros pozos),P6_solo_escala,P3_reajustada,2.7697531088648093,0.3255105654466273,25
+justa (referencias reajustadas en otros pozos),P6_solo_escala,P4_reajustada,2.8116409715657036,0.869474352558051,0
+justa (referencias reajustadas en otros pozos),P6_solo_escala,P5_reajustada,0.6059116855060278,0.23888727507272414,10
+justa (referencias reajustadas en otros pozos),P6_solo_escala,P6_solo_escala,0.6059116855060278,0.2312540313438844,0
+justa (referencias reajustadas en otros pozos),P6_solo_umbrales,P0_reajustada,2.811613700821758,0.5751392271727666,0
+justa (referencias reajustadas en otros pozos),P6_solo_umbrales,P1_reajustada,9.822987264161775,3.64815225084844,0
+justa (referencias reajustadas en otros pozos),P6_solo_umbrales,P2_reajustada,7.261144268435478,3.307910802619713,0
+justa (referencias reajustadas en otros pozos),P6_solo_umbrales,P3_reajustada,2.7697531088648093,0.3286094930785799,22
+justa (referencias reajustadas en otros pozos),P6_solo_umbrales,P4_reajustada,2.8116409715657036,0.8732636241553676,0
+justa (referencias reajustadas en otros pozos),P6_solo_umbrales,P5_reajustada,0.6059116855060278,0.2426524911839648,10
+justa (referencias reajustadas en otros pozos),P6_solo_umbrales,P6_solo_umbrales,0.6059116855060278,0.21589282754042352,3
+justa (referencias reajustadas en otros pozos),P6_transferida,P0_reajustada,2.811613700821758,0.5717030124140564,0
+justa (referencias reajustadas en otros pozos),P6_transferida,P1_reajustada,9.822987264161775,3.6414698614024426,0
+justa (referencias reajustadas en otros pozos),P6_transferida,P2_reajustada,7.261144268435478,3.300705746065445,0
+justa (referencias reajustadas en otros pozos),P6_transferida,P3_reajustada,2.7697531088648093,0.3255105654466273,25
+justa (referencias reajustadas en otros pozos),P6_transferida,P4_reajustada,2.8116409715657036,0.869474352558051,0
+justa (referencias reajustadas en otros pozos),P6_transferida,P5_reajustada,0.6059116855060278,0.23888727507272414,10
+justa (referencias reajustadas en otros pozos),P6_transferida,P6_transferida,0.6059116855060278,0.2354421541319219,0
+justa (referencias reajustadas en otros pozos),P7_conjunta,P0_reajustada,2.811613700821758,0.5717030124140564,0
+justa (referencias reajustadas en otros pozos),P7_conjunta,P1_reajustada,9.822987264161775,3.6414698614024426,0
+justa (referencias reajustadas en otros pozos),P7_conjunta,P2_reajustada,7.261144268435478,3.300705746065445,0
+justa (referencias reajustadas en otros pozos),P7_conjunta,P3_reajustada,2.7697531088648093,0.3255105654466273,25
+justa (referencias reajustadas en otros pozos),P7_conjunta,P4_reajustada,2.8116409715657036,0.869474352558051,0
+justa (referencias reajustadas en otros pozos),P7_conjunta,P5_reajustada,0.6059116855060278,0.23888727507272414,10
+justa (referencias reajustadas en otros pozos),P7_conjunta,P7_conjunta,0.6059116855060278,0.24772272586827512,0
+justa (referencias reajustadas en otros pozos),P7_solo_escala,P0_reajustada,2.811613700821758,0.5717030124140564,0
+justa (referencias reajustadas en otros pozos),P7_solo_escala,P1_reajustada,9.822987264161775,3.6414698614024426,0
+justa (referencias reajustadas en otros pozos),P7_solo_escala,P2_reajustada,7.261144268435478,3.300705746065445,0
+justa (referencias reajustadas en otros pozos),P7_solo_escala,P3_reajustada,2.7697531088648093,0.3255105654466273,25
+justa (referencias reajustadas en otros pozos),P7_solo_escala,P4_reajustada,2.8116409715657036,0.869474352558051,0
+justa (referencias reajustadas en otros pozos),P7_solo_escala,P5_reajustada,0.6059116855060278,0.23888727507272414,10
+justa (referencias reajustadas en otros pozos),P7_solo_escala,P7_solo_escala,0.6251754425680263,0.35803574585205644,0
+justa (referencias reajustadas en otros pozos),P7_solo_umbrales,P0_reajustada,2.811613700821758,0.5724273582750884,0
+justa (referencias reajustadas en otros pozos),P7_solo_umbrales,P1_reajustada,9.822987264161775,3.6429081155799565,0
+justa (referencias reajustadas en otros pozos),P7_solo_umbrales,P2_reajustada,7.261144268435478,3.3022559503072695,0
+justa (referencias reajustadas en otros pozos),P7_solo_umbrales,P3_reajustada,2.7697531088648093,0.3261600628667353,24
+justa (referencias reajustadas en otros pozos),P7_solo_umbrales,P4_reajustada,2.8116409715657036,0.8702962095512539,0
+justa (referencias reajustadas en otros pozos),P7_solo_umbrales,P5_reajustada,0.6059116855060278,0.23972576307972823,10
+justa (referencias reajustadas en otros pozos),P7_solo_umbrales,P7_solo_umbrales,0.6059116855060278,0.2441624707617628,1
+justa (referencias reajustadas en otros pozos),P7_transferida,P0_reajustada,2.811613700821758,0.5717030124140564,0
+justa (referencias reajustadas en otros pozos),P7_transferida,P1_reajustada,9.822987264161775,3.6414698614024426,0
+justa (referencias reajustadas en otros pozos),P7_transferida,P2_reajustada,7.261144268435478,3.300705746065445,0
+justa (referencias reajustadas en otros pozos),P7_transferida,P3_reajustada,2.7697531088648093,0.3255105654466273,25
+justa (referencias reajustadas en otros pozos),P7_transferida,P4_reajustada,2.8116409715657036,0.869474352558051,0
+justa (referencias reajustadas en otros pozos),P7_transferida,P5_reajustada,0.6059116855060278,0.23888727507272414,10
+justa (referencias reajustadas en otros pozos),P7_transferida,P7_transferida,0.6059116855060278,0.3089225946586851,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_conjunta,P0_reajustada,2.811613700821758,0.3656964345705,21
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_conjunta,P4_reajustada,2.8116409715657036,0.5831306346306235,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_conjunta,P5_reajustada,0.2830944070723782,0.028684827965509915,6
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_conjunta,PR_reajustada,2.100801433484833,0.6999745881853019,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_conjunta,P6_conjunta,0.1367163921703891,0.003906182633439689,8
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_escala,P0_reajustada,2.811613700821758,0.35194376106089437,22
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_escala,P4_reajustada,2.8116409715657036,0.5682787287793908,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_escala,P5_reajustada,0.20898695508586518,0.01804351600625016,10
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_escala,PR_reajustada,2.100801433484833,0.6898835552445323,3
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_escala,P6_solo_escala,0.16850718995789316,0.011049164493129001,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_umbrales,P0_reajustada,2.811613700821758,0.3620114286472524,21
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_umbrales,P4_reajustada,2.8116409715657036,0.5794566277002898,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_umbrales,P5_reajustada,0.3625421620304461,0.029195550548848606,10
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_umbrales,PR_reajustada,2.100801433484833,0.6997761067979898,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_solo_umbrales,P6_solo_umbrales,0.03599394252788657,0.0028213604773459546,4
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_transferida,P0_reajustada,2.811613700821758,0.35194376106089437,22
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_transferida,P4_reajustada,2.8116409715657036,0.5682787287793908,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_transferida,P5_reajustada,0.20898695508586518,0.01804351600625016,10
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_transferida,PR_reajustada,2.100801433484833,0.6898835552445323,3
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P6_transferida,P6_transferida,0.2282513704615876,0.015075051576125282,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_conjunta,P0_reajustada,2.811613700821758,0.3520315730068882,22
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_conjunta,P4_reajustada,2.8116409715657036,0.5683665459995867,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_conjunta,P5_reajustada,0.21259108976482288,0.018146491282791808,10
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_conjunta,PR_reajustada,2.100801433484833,0.6899687300895613,2
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_conjunta,P7_conjunta,0.18270889023023207,0.02637517787349048,1
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_escala,P0_reajustada,2.811613700821758,0.35194376106089437,22
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_escala,P4_reajustada,2.8116409715657036,0.5682787287793908,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_escala,P5_reajustada,0.20898695508586518,0.01804351600625016,10
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_escala,PR_reajustada,2.100801433484833,0.6898835552445323,3
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_escala,P7_solo_escala,0.6251754425680263,0.13666188451378533,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_umbrales,P0_reajustada,2.811613700821758,0.35625034618580276,21
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_umbrales,P4_reajustada,2.8116409715657036,0.5731577132635503,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_umbrales,P5_reajustada,0.3203268147984746,0.022919281589108456,10
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_umbrales,PR_reajustada,2.100801433484833,0.6941195052341714,2
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_solo_umbrales,P7_solo_umbrales,0.2715297198184885,0.027114791446824292,2
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_transferida,P0_reajustada,2.811613700821758,0.35194376106089437,22
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_transferida,P4_reajustada,2.8116409715657036,0.5682787287793908,0
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_transferida,P5_reajustada,0.20898695508586518,0.01804351600625016,10
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_transferida,PR_reajustada,2.100801433484833,0.6898835552445323,3
+"monitor_comun (P0, P4, P5, PR reajustadas; mismo monitor estático)",P7_transferida,P7_transferida,0.4622529859196376,0.0859775128749265,0

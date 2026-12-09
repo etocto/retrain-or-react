@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of BRP-TS to its hyperparameters (TEP test, $\kappa=10$, $\pi_0=0.1$; thresholds fixed at their calibrated values).}
+\label{tab:prior_sensitivity}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Perturbation & Cost $J$ & $\Delta J$ (\%) & Changed decisions \\
+\midrule
+calibrated & 0.969 & +0.0 & 0.0\% \\
+prior means x0.5 & 1.055 & +8.9 & 6.0\% \\
+prior means x2 & 0.937 & -3.3 & 6.3\% \\
+prior variances x0.25 & 0.929 & -4.2 & 2.5\% \\
+prior variances x4 & 0.914 & -5.7 & 3.3\% \\
+$T_b$ grid -50\% & 0.918 & -5.3 & 5.3\% \\
+$T_b$ grid +50\% & 1.051 & +8.4 & 5.5\% \\
+common residual variance & 1.226 & +26.4 & 19.3\% \\
+$\omega=0.5$ & 1.023 & +5.5 & 4.3\% \\
+$\omega=0$ (no spatial evidence) & 1.146 & +18.3 & 17.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}

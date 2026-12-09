@@ -1,0 +1,71 @@
+PT3, versión V4_corregida. Cargando...
+  594 episodios de estrés construidos (7 s)
+  monitor estático simulado (12 s)
+  CONTROL: alarmas de los cambios sin inyección idénticas a 04 = True
+    kappa = 1 listo (14 s)
+    kappa = 2 listo (15 s)
+    kappa = 5 listo (16 s)
+    kappa = 10 listo (16 s)
+    kappa = 20 listo (17 s)
+    kappa = 50 listo (18 s)
+    kappa = 100 listo (19 s)
+
+Detección (proporción de episodios con alarma):
+        escenario   k  alarma
+cambio_mas_deriva 3.0   0.975
+cambio_mas_deriva 6.0   1.000
+control_sin_falla 0.0   0.805
+    deriva_sensor 3.0   0.983
+    deriva_sensor 6.0   1.000
+     ruido_sensor 3.0   0.700
+     ruido_sensor 6.0   0.850
+
+Caso base kappa=10, pi0=0.2: proporción de cada acción
+politica                P0     P4     P5   P6     P7
+escenario         k                                 
+cambio_mas_deriva 3.0  0.0  0.720  0.229  0.0  0.076
+                  6.0  0.0  0.712  0.246  0.0  0.059
+control_sin_falla 0.0  0.0  0.686  0.161  0.0  0.008
+deriva_sensor     3.0  0.0  1.000  0.517  0.0  0.150
+                  6.0  0.0  0.983  0.350  0.0  0.100
+ruido_sensor      3.0  0.0  0.950  0.167  0.0  0.050
+                  6.0  0.0  0.950  0.117  0.0  0.050
+
+Reentrenar (= enmascarar la falla de sensor) promediado sobre las 35 celdas:
+politica                P0     P4     P5     P6     P7
+escenario         k                                   
+cambio_mas_deriva 3.0  0.0  0.781  0.382  0.360  0.407
+                  6.0  0.0  0.773  0.393  0.376  0.424
+control_sin_falla 0.0  0.0  0.756  0.308  0.312  0.339
+deriva_sensor     3.0  0.0  1.000  0.463  0.300  0.406
+                  6.0  0.0  0.989  0.429  0.316  0.396
+ruido_sensor      3.0  0.0  0.961  0.255  0.200  0.174
+                  6.0  0.0  0.967  0.283  0.243  0.190
+
+Peor celda (máximo sobre las 35):
+politica                P0     P4     P5     P6     P7
+escenario         k                                   
+cambio_mas_deriva 3.0  0.0  0.898  0.975  0.975  0.975
+                  6.0  0.0  0.890  1.000  1.000  1.000
+control_sin_falla 0.0  0.0  0.890  0.805  0.805  0.805
+deriva_sensor     3.0  0.0  1.000  0.983  0.983  0.983
+                  6.0  0.0  1.000  1.000  1.000  1.000
+ruido_sensor      3.0  0.0  0.983  0.700  0.700  0.700
+                  6.0  0.0  1.000  0.850  0.850  0.850
+
+Verificación de ajuste: proporción marcada para escalar (umbrales del entrenamiento):
+                       grupo  n_epis  marca_verosimilitud_n10  marca_residuo_n10  marca_verosimilitud_n20  marca_residuo_n20
+      TEP-train (referencia)     509                    0.012              0.012                    0.012              0.012
+                   3W deriva       8                    0.000              0.000                    0.000              0.000
+                    3W falla      52                    0.000              0.000                    0.000              0.000
+             TEP-test deriva      95                    0.000              0.000                    0.000              0.000
+              TEP-test falla     246                    0.028              0.016                    0.016              0.012
+estrés cambio_mas_deriva k=3     115                    0.000              0.000                    0.000              0.000
+estrés cambio_mas_deriva k=6     118                    0.000              0.000                    0.000              0.000
+estrés control_sin_falla k=0      95                    0.000              0.000                    0.000              0.000
+    estrés deriva_sensor k=3      59                    0.000              0.000                    0.000              0.000
+    estrés deriva_sensor k=6      60                    0.000              0.000                    0.000              0.000
+     estrés ruido_sensor k=3      42                    0.000              0.000                    0.000              0.000
+     estrés ruido_sensor k=6      51                    0.000              0.000                    0.000              0.000
+
+Listo en 0.4 min. Archivos en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/03_resultados/05_revision/pt3/V4_corregida

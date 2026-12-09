@@ -1,0 +1,146 @@
+C2: cargando V4_corregida...
+  escalas de calibración: a(BRP-T) = 0.0963; a(BRP-TS) = 0.1030, c(BRP-TS) = 0.5768
+    eta = 1, kappa = 1 listo (7 s)
+    eta = 1, kappa = 2 listo (10 s)
+    eta = 1, kappa = 5 listo (12 s)
+    eta = 1, kappa = 10 listo (14 s)
+    eta = 1, kappa = 20 listo (16 s)
+    eta = 1, kappa = 50 listo (18 s)
+    eta = 1, kappa = 100 listo (20 s)
+    eta = 0.5, kappa = 1 listo (22 s)
+    eta = 0.5, kappa = 2 listo (24 s)
+    eta = 0.5, kappa = 5 listo (27 s)
+    eta = 0.5, kappa = 10 listo (29 s)
+    eta = 0.5, kappa = 20 listo (31 s)
+    eta = 0.5, kappa = 50 listo (33 s)
+    eta = 0.5, kappa = 100 listo (35 s)
+    eta = 0.25, kappa = 1 listo (37 s)
+    eta = 0.25, kappa = 2 listo (39 s)
+    eta = 0.25, kappa = 5 listo (41 s)
+    eta = 0.25, kappa = 10 listo (44 s)
+    eta = 0.25, kappa = 20 listo (46 s)
+    eta = 0.25, kappa = 50 listo (48 s)
+    eta = 0.25, kappa = 100 listo (51 s)
+
+Robustez (peor caso / media / celdas ganadas), cada variante frente a las referencias:
+                                      arrep_max  arrep_medio  celdas_ganadas
+eta  grupo         conjunto politica                                        
+0.25 monitor_comun 3W       P6           0.1871       0.0187             0.0
+                            P6-PD        0.1578       0.0388             0.0
+                            P6-PD-nc     1.4190       0.5141             0.0
+                            P7           0.4417       0.1120             0.0
+                            P7-PD        0.3679       0.0735             2.0
+                            P7-PD-nc     1.3106       0.5069             0.0
+                   TEP-test P6           0.1157       0.0058             8.0
+                            P6-PD        0.1319       0.0254            10.0
+                            P6-PD-nc     1.0375       0.3821             3.0
+                            P7           0.0392       0.0014            15.0
+                            P7-PD        0.1091       0.0185            12.0
+                            P7-PD-nc     0.7271       0.3075             3.0
+     todas         3W       P6           1.0246       0.3599            10.0
+                            P6-PD        1.0246       0.3580             9.0
+                            P6-PD-nc     3.5379       1.1325             9.0
+                            P7           1.0246       0.4392             5.0
+                            P7-PD        1.0246       0.3803             6.0
+                            P7-PD-nc     3.1845       1.1112             9.0
+                   TEP-test P6           0.1157       0.0093             8.0
+                            P6-PD        0.1650       0.0291            10.0
+                            P6-PD-nc     1.0375       0.3865             3.0
+                            P7           0.0411       0.0047            15.0
+                            P7-PD        0.1348       0.0222            12.0
+                            P7-PD-nc     0.7271       0.3116             2.0
+0.50 monitor_comun 3W       P6           0.2008       0.0207             1.0
+                            P6-PD        0.1682       0.0363             1.0
+                            P6-PD-nc     1.2884       0.4360             0.0
+                            P7           0.4485       0.1121             0.0
+                            P7-PD        0.3801       0.0791             1.0
+                            P7-PD-nc     1.1816       0.4550             0.0
+                   TEP-test P6           0.1157       0.0087             8.0
+                            P6-PD        0.1404       0.0282             4.0
+                            P6-PD-nc     0.9742       0.3184             0.0
+                            P7           0.0551       0.0028            15.0
+                            P7-PD        0.1167       0.0245             7.0
+                            P7-PD-nc     0.6233       0.2517             1.0
+     todas         3W       P6           0.8627       0.3156            10.0
+                            P6-PD        0.8627       0.3083            11.0
+                            P6-PD-nc     2.6937       0.8862            10.0
+                            P7           0.8627       0.3913             5.0
+                            P7-PD        0.8627       0.3367             5.0
+                            P7-PD-nc     2.5105       0.9158            10.0
+                   TEP-test P6           0.1157       0.0095             8.0
+                            P6-PD        0.1404       0.0291             4.0
+                            P6-PD-nc     0.9742       0.3193             0.0
+                            P7           0.0551       0.0036            15.0
+                            P7-PD        0.1167       0.0254             7.0
+                            P7-PD-nc     0.6233       0.2526             1.0
+1.00 monitor_comun 3W       P6           0.2283       0.0151             0.0
+                            P6-PD        0.1892       0.0475             1.0
+                            P6-PD-nc     1.1298       0.3378             0.0
+                            P7           0.4623       0.0860             0.0
+                            P7-PD        0.5742       0.0919             0.0
+                            P7-PD-nc     1.0031       0.3823             0.0
+                   TEP-test P6           0.1501       0.0168             4.0
+                            P6-PD        0.1636       0.0386             3.0
+                            P6-PD-nc     0.8132       0.2460             0.0
+                            P7           0.1154       0.0060             7.0
+                            P7-PD        0.1440       0.0364             4.0
+                            P7-PD-nc     0.5797       0.2072             0.0
+     todas         3W       P6           0.6059       0.2354            10.0
+                            P6-PD        0.6059       0.2332            10.0
+                            P6-PD-nc     1.9283       0.5967             9.0
+                            P7           0.6059       0.2800             5.0
+                            P7-PD        0.6059       0.2674             4.0
+                            P7-PD-nc     1.6789       0.6581             8.0
+                   TEP-test P6           0.1501       0.0168             4.0
+                            P6-PD        0.1636       0.0386             3.0
+                            P6-PD-nc     0.8132       0.2460             0.0
+                            P7           0.1154       0.0060             7.0
+                            P7-PD        0.1440       0.0364             4.0
+                            P7-PD-nc     0.5797       0.2072             0.0
+
+Umbrales derivados (kappa = 10, eta = 1):
+ kappa  n   d_U   d_L  eta politica
+    10  0 0.703 2.222  1.0    P6-PD
+    10  1 0.878 2.647  1.0    P6-PD
+    10  2 0.803 2.772  1.0    P6-PD
+    10  3 0.578 2.747  1.0    P6-PD
+    10  4 0.353 2.547  1.0    P6-PD
+    10  5 0.178 2.122  1.0    P6-PD
+    10  6 0.078 1.347  1.0    P6-PD
+    10  7 0.028 0.072  1.0    P6-PD
+    10  8 0.028 0.022  1.0    P6-PD
+    10  9 0.053 0.072  1.0    P6-PD
+    10 10 0.103 0.172  1.0    P6-PD
+    10 11 0.153 0.247  1.0    P6-PD
+    10 12 0.178 0.347  1.0    P6-PD
+    10 13 0.203 0.472  1.0    P6-PD
+    10 14 0.203 0.547  1.0    P6-PD
+    10 15 0.203 0.747  1.0    P6-PD
+    10 16 0.203 1.022  1.0    P6-PD
+    10 17 0.178 1.422  1.0    P6-PD
+    10 18 0.153 1.497  1.0    P6-PD
+    10 19 0.103 1.047  1.0    P6-PD
+    10 20 0.003 0.022  1.0    P6-PD
+    10  0 0.753 2.272  1.0    P7-PD
+    10  1 0.953 2.697  1.0    P7-PD
+    10  2 0.853 2.822  1.0    P7-PD
+    10  3 0.628 2.797  1.0    P7-PD
+    10  4 0.403 2.622  1.0    P7-PD
+    10  5 0.203 2.197  1.0    P7-PD
+    10  6 0.078 1.447  1.0    P7-PD
+    10  7 0.053 0.122  1.0    P7-PD
+    10  8 0.053 0.072  1.0    P7-PD
+    10  9 0.103 0.122  1.0    P7-PD
+    10 10 0.153 0.222  1.0    P7-PD
+    10 11 0.178 0.322  1.0    P7-PD
+    10 12 0.203 0.422  1.0    P7-PD
+    10 13 0.228 0.572  1.0    P7-PD
+    10 14 0.228 0.622  1.0    P7-PD
+    10 15 0.228 0.847  1.0    P7-PD
+    10 16 0.228 1.122  1.0    P7-PD
+    10 17 0.203 1.522  1.0    P7-PD
+    10 18 0.153 1.597  1.0    P7-PD
+    10 19 0.103 1.147  1.0    P7-PD
+    10 20 0.003 0.022  1.0    P7-PD
+
+Listo en 0.9 min. Archivos en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/03_resultados/05_revision/c2_umbrales

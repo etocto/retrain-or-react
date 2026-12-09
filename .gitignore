@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/
+01_datos/raw/
+01_datos/processed/episodios/*.joblib
+01_datos/processed/tep/*.npz
+*.parquet
+*.part
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.synctex.gz

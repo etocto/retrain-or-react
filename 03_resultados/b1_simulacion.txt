@@ -1,0 +1,70 @@
+CSTR (Yoon & MacGregor, 2001; parámetros de Godoy et al., 2013)
+  chequeo del estado estacionario: dC_A/dt = 0.0005, dT/dt = -0.0166 (términos del balance de energía ~ 15-17 K/min)
+  escenario  1/32      sesgo_T0 1.2     (0.9 s)
+  escenario  2/32      sesgo_T0 2.4     (0.8 s)
+  escenario  3/32      sesgo_T0 3.6     (0.8 s)
+  escenario  4/32       sesgo_T 0.75    (0.8 s)
+  escenario  5/32       sesgo_T 1.5     (0.8 s)
+  escenario  6/32       sesgo_T 2.25    (0.8 s)
+  escenario  7/32   catalizador 0.9995  (0.8 s)
+  escenario  8/32   catalizador 0.999   (0.8 s)
+  escenario  9/32   catalizador 0.998   (0.8 s)
+  escenario 10/32 ensuciamiento 0.0005  (0.8 s)
+  escenario 11/32 ensuciamiento 0.001   (0.8 s)
+  escenario 12/32 ensuciamiento 0.002   (0.8 s)
+  escenario 13/32      deriva_T 0.005   (0.8 s)
+  escenario 14/32      deriva_T 0.01    (0.8 s)
+  escenario 15/32      deriva_T 0.05    (0.8 s)
+  escenario 16/32          sp_T -1      (0.8 s)
+  escenario 17/32          sp_T -0.5    (0.8 s)
+  escenario 18/32          sp_T 0.5     (0.8 s)
+  escenario 19/32          sp_T 1       (0.8 s)
+  escenario 20/32       prod_FA 0.85    (0.8 s)
+  escenario 21/32       prod_FA 1.15    (0.8 s)
+  escenario 22/32     grado_CAA 0.95    (0.8 s)
+  escenario 23/32     grado_CAA 1.05    (0.8 s)
+  escenario 24/32          sp_T -1      (0.8 s)
+  escenario 25/32          sp_T -1      (0.8 s)
+  escenario 26/32          sp_T 1       (0.8 s)
+  escenario 27/32          sp_T 1       (0.8 s)
+  escenario 28/32       prod_FA 0.85    (0.8 s)
+  escenario 29/32       prod_FA 1.15    (0.8 s)
+  escenario 30/32     grado_CAA 0.95    (0.8 s)
+  escenario 31/32     grado_CAA 1.05    (0.8 s)
+  escenario 32/32        normal 0       (0.8 s)
+
+Operación normal (media y desviación en la ventana de entrenamiento):
+            media         desv
+FA   1.000000e-01       0.0020
+CAA  1.912020e+01       0.5126
+FS   9.001000e-01       0.1011
+CAS  1.002000e-01       0.0506
+T0   3.700054e+02       0.4999
+TC   3.650065e+02       0.4955
+FC   1.529450e+01       2.0777
+CA   8.020000e-01       0.0388
+T    3.682515e+02       0.3639
+Q    1.563629e+07  802640.3125
+
+Episodios por clase, subtipo y partición:
+clase   subtipo        particion
+deriva  abrupta        test          80
+                       train        120
+                       val           40
+        gradual        test          80
+                       train        120
+                       val           40
+falla   abrupta        test          60
+                       train         90
+                       val           30
+        deriva_sensor  test          30
+                       train         45
+                       val           15
+        gradual        test          60
+                       train         90
+                       val           30
+normal  ninguno        test          10
+                       train         15
+                       val            5
+
+Listo en 0.5 min. Episodios en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/01_datos/processed/episodios

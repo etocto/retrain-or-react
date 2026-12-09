@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Robustness over the 35 cells of the sensitivity map ($\kappa\times\pi_0$): maximum and mean regret relative to the best policy in each cell, and number of cells in which each policy is best.}
+\label{tab:robustness}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Policy & TEP max regret & TEP mean regret & TEP cells won & 3W max regret & 3W mean regret & 3W cells won & 3W-recal. max regret & 3W-recal. mean regret \\
+\midrule
+P0 Static & 256.8\% & 35.6\% & 19 & 281.2\% & 57.2\% & 0 & 281.2\% & 57.2\% \\
+P1 Always adapt & 387.0\% & 144.3\% & 0 & 982.3\% & 369.3\% & 0 & 982.3\% & 369.3\% \\
+P2 Freeze on alarm & 214.2\% & 48.3\% & 0 & 726.1\% & 354.4\% & 0 & 726.1\% & 354.4\% \\
+P3 MWPCA (N) & 325.5\% & 54.5\% & 0 & 305.3\% & 46.6\% & 25 & 305.3\% & 46.6\% \\
+P4 ADWIN retrain & 134.4\% & 45.5\% & 2 & 281.0\% & 93.2\% & 0 & 281.0\% & 93.2\% \\
+P5 Contribution (S) & 29.0\% & 5.9\% & 4 & 80.3\% & 35.3\% & 0 & 80.3\% & 35.3\% \\
+P6 BRP-T & 29.2\% & 3.1\% & 3 & 60.6\% & 23.6\% & 10 & 60.6\% & 23.1\% \\
+P7 BRP-TS & 9.0\% & 0.8\% & 7 & 60.6\% & 31.8\% & 0 & 91.0\% & 35.8\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

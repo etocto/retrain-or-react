@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample results, Tennessee Eastman test partition, $\kappa=10$, $\pi_0=0.2$. Costs in units of $C_{FA}$.}
+\label{tab:base_tep}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & Cost $J$ & Masking & Undetected & False interv. & Delay (h) & Pers. alarm (h) \\
+\midrule
+P0 Static & 1.52 & 0.0\% & 12.1\% & 80.5\% & 0.2 & 0.0 \\
+P1 Always adapt & 3.21 & 82.5\% & 17.5\% & 0.0\% & -- & 0.0 \\
+P2 Freeze on alarm & 1.72 & 0.0\% & 18.9\% & 63.6\% & 0.2 & 0.1 \\
+P3 MWPCA (N) & 1.74 & 0.0\% & 12.5\% & 100.0\% & 0.2 & 0.0 \\
+P4 ADWIN retrain & 1.91 & 58.2\% & 2.5\% & 28.0\% & 0.2 & 0.0 \\
+P5 Contribution (S) & 1.56 & 6.8\% & 12.1\% & 64.4\% & 0.2 & 0.0 \\
+P6 BRP-T & 1.52 & 0.0\% & 12.1\% & 80.5\% & 0.2 & 0.0 \\
+P7 BRP-TS & 1.56 & 6.8\% & 12.1\% & 64.4\% & 0.2 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,134 @@
+A3: monitor PCA de referencia (V4_corregida)...
+  1328 episodios (7 s)
+  control: monitor PCA con esta misma función (sin ADWIN)...
+  CONTROL: alarmas idénticas a 04 = True; diferencia máxima en z = 0.00e+00
+  monitor kpca_lee: listo (46 s); componentes (mediana) TEP = 29
+  monitor kpca_exacta: listo (46 s); componentes (mediana) TEP = 29
+  mapa de 35 celdas...
+    kappa = 1 listo
+    kappa = 2 listo
+    kappa = 5 listo
+    kappa = 10 listo
+    kappa = 20 listo
+    kappa = 50 listo
+    kappa = 100 listo
+
+Detección, ARL0 y AUC del log BF (falla de cada subtipo frente a cambios legítimos detectados):
+    monitor fuente               falla    n  deteccion_fallas  deteccion_cambios  auc_n5  auc_n10  auc_n20
+        PCA    TEP             abrupta  200             0.830              0.805   0.631    0.717    0.752
+        PCA    TEP             gradual   40             1.000              0.805   0.758    0.921    0.997
+        PCA    TEP             valvula   40             1.000              0.805   0.914    0.925    0.930
+        PCA    TEP              ARL0_h   43           391.395                NaN     NaN      NaN      NaN
+        PCA    TEP componentes_mediana 1263            20.000                NaN     NaN      NaN      NaN
+        PCA     3W             gradual   57             0.912              1.000   0.555    0.720    0.894
+        PCA     3W              ARL0_h   52             3.363                NaN     NaN      NaN      NaN
+        PCA     3W componentes_mediana   65             4.000                NaN     NaN      NaN      NaN
+   kpca_lee    TEP             abrupta  200             0.930              0.958   0.750    0.741    0.719
+   kpca_lee    TEP             gradual   40             1.000              0.958   0.712    0.690    0.665
+   kpca_lee    TEP             valvula   40             1.000              0.958   0.706    0.648    0.598
+   kpca_lee    TEP              ARL0_h  787            21.385                NaN     NaN      NaN      NaN
+   kpca_lee    TEP componentes_mediana 1263            29.000                NaN     NaN      NaN      NaN
+   kpca_lee     3W             gradual   57             0.860              0.625   0.154    0.154    0.139
+   kpca_lee     3W              ARL0_h   53             3.300                NaN     NaN      NaN      NaN
+   kpca_lee     3W componentes_mediana   65            12.000                NaN     NaN      NaN      NaN
+kpca_exacta    TEP             abrupta  200             0.920              0.915   0.738    0.687    0.704
+kpca_exacta    TEP             gradual   40             1.000              0.915   0.617    0.610    0.629
+kpca_exacta    TEP             valvula   40             1.000              0.915   0.884    0.853    0.855
+kpca_exacta    TEP              ARL0_h  410            41.049                NaN     NaN      NaN      NaN
+kpca_exacta    TEP componentes_mediana 1263            29.000                NaN     NaN      NaN      NaN
+kpca_exacta     3W             gradual   57             0.895              0.625   0.556    0.792    0.779
+kpca_exacta     3W              ARL0_h   52             3.363                NaN     NaN      NaN      NaN
+kpca_exacta     3W componentes_mediana   65            12.000                NaN     NaN      NaN      NaN
+
+Robustez (peor caso / media del arrepentimiento, celdas ganadas):
+                                           arrep_max  arrep_medio  celdas_ganadas
+conjunto alcance     monitor     politica                                        
+3W       por_monitor PCA         P0           2.8116       0.3519            22.0
+                                 P4           2.8101       0.6135             0.0
+                                 P5           0.3692       0.1128             0.0
+                                 P6           0.2283       0.0151            10.0
+                                 P7           0.4623       0.0860             0.0
+                                 PR           2.1008       0.6899             3.0
+                     kpca_exacta P0           2.2573       0.2281            25.0
+                                 P4           2.2724       0.4212             0.0
+                                 P6           0.0896       0.0026            10.0
+                                 PR           2.4022       0.9061             0.0
+                     kpca_lee    P0           2.0321       0.2683             0.0
+                                 P4           1.9822       0.1854            25.0
+                                 P6           0.2298       0.0804            10.0
+                                 PR           1.4875       0.6385             0.0
+         todas       PCA         P0           4.0410       0.6637             0.0
+                                 P4           4.0390       0.9846             0.0
+                                 P5           0.8108       0.3699             0.0
+                                 P6           0.5302       0.2511             0.0
+                                 P7           0.6640       0.3355             0.0
+                                 PR           2.6008       1.0696             0.0
+                     kpca_exacta P0           2.2573       0.2281            25.0
+                                 P4           2.2724       0.4212             0.0
+                                 P6           0.0896       0.0026            10.0
+                                 PR           2.4022       0.9061             0.0
+                     kpca_lee    P0           2.3789       0.6781             0.0
+                                 P4           2.3233       0.5632             0.0
+                                 P6           0.8547       0.4630             0.0
+                                 PR           3.1621       1.3102             0.0
+TEP-test por_monitor PCA         P0           2.5685       0.3508            19.0
+                                 P4           1.3442       0.4533             3.0
+                                 P5           0.3185       0.0567             5.0
+                                 P6           0.2613       0.0255             1.0
+                                 P7           0.1154       0.0067             7.0
+                                 PR           3.2290       1.1378             0.0
+                     kpca_exacta P0           2.7996       0.3313            24.0
+                                 P4           2.7997       0.3321             0.0
+                                 P6           0.0000       0.0000            11.0
+                                 PR           5.1962       1.4603             0.0
+                     kpca_lee    P0           2.9473       0.3689            21.0
+                                 P4           2.9473       0.3689             0.0
+                                 P6           0.0107       0.0003            13.0
+                                 PR           5.7080       1.4952             1.0
+         todas       PCA         P0           2.5685       0.5275             0.0
+                                 P4           3.0096       0.7997             3.0
+                                 P5           0.7104       0.2332             3.0
+                                 P6           0.7104       0.2018             1.0
+                                 P7           0.7104       0.1830             6.0
+                                 PR           6.2334       1.7364             0.0
+                     kpca_exacta P0           2.9716       0.4125            10.0
+                                 P4           2.9717       0.4134             0.0
+                                 P6           0.3533       0.0678             2.0
+                                 PR           5.7898       1.5935             0.0
+                     kpca_lee    P0           3.3741       0.4741            10.0
+                                 P4           3.3741       0.4741             0.0
+                                 P6           0.4175       0.0754             0.0
+                                 PR           5.7080       1.5799             0.0
+
+Celda base (kappa = 10, pi0 = 0.2):
+conjunto     monitor politica      J  enmascaramiento  interv_falsa  retardo_h
+TEP-test         PCA       P0 1.5231           0.0000        0.8051     0.2000
+      3W         PCA       P0 2.0320           0.0000        1.0000     0.3667
+TEP-test         PCA       PR 2.7897           0.8786        0.0000        NaN
+      3W         PCA       PR 3.0565           0.9123        0.0000        NaN
+TEP-test         PCA       P4 1.9055           0.5821        0.2797     0.2000
+      3W         PCA       P4 2.5423           0.5439        1.0000     0.0333
+TEP-test         PCA       P5 1.5606           0.0679        0.6441     0.2000
+      3W         PCA       P5 2.1776           0.1228        0.8750     0.3667
+TEP-test         PCA       P6 1.5231           0.0000        0.8051     0.2000
+      3W         PCA       P6 2.0320           0.0000        1.0000     0.3667
+TEP-test         PCA       P7 1.5256           0.0071        0.7966     0.2000
+      3W         PCA       P7 2.0372           0.0526        0.8750     0.3667
+TEP-test    kpca_lee       P0 1.4526           0.0000        0.9576     0.2000
+      3W    kpca_lee       P0 2.2311           0.0000        0.6250     0.1333
+TEP-test    kpca_lee       PR 2.6268           0.9500        0.0000        NaN
+      3W    kpca_lee       PR 3.4504           0.8596        0.0000        NaN
+TEP-test    kpca_lee       P4 1.4526           0.0000        0.9576     0.2000
+      3W    kpca_lee       P4 2.0598           0.2105        0.6250     0.0333
+TEP-test    kpca_lee       P6 1.4526           0.0000        0.9576     0.2000
+      3W    kpca_lee       P6 2.2311           0.0000        0.6250     0.1333
+TEP-test kpca_exacta       P0 1.3976           0.0000        0.9153     0.2000
+      3W kpca_exacta       P0 1.5488           0.0000        0.6250     0.1000
+TEP-test kpca_exacta       PR 2.6420           0.9429        0.0000        NaN
+      3W kpca_exacta       PR 2.8382           0.8947        0.0000        NaN
+TEP-test kpca_exacta       P4 1.3998           0.0036        0.9153     0.2000
+      3W kpca_exacta       P4 1.9136           0.3684        0.6250     0.0333
+TEP-test kpca_exacta       P6 1.3976           0.0000        0.9153     0.2000
+      3W kpca_exacta       P6 1.5488           0.0000        0.6250     0.1000
+
+Listo en 1.9 min. Archivos en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/03_resultados/05_revision/a3_kpca

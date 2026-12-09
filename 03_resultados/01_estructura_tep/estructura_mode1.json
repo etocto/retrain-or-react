@@ -1,0 +1,3592 @@
+{
+ "atributos": {},
+ "tipo": "grupo",
+ "hijos": {
+  "Additional_Meas_Labels": {
+   "atributos": {},
+   "tipo": "dataset",
+   "forma": [
+    32
+   ],
+   "dtype": "object",
+   "chunks": [
+    2
+   ]
+  },
+  "Mode1": {
+   "atributos": {},
+   "tipo": "grupo",
+   "hijos": {
+    "ModeTransition": {
+     "atributos": {},
+     "tipo": "grupo",
+     "hijos": {
+      "SimulationCompleted": {
+       "atributos": {},
+       "tipo": "grupo",
+       "hijos": {
+        "Mode1ToMode2": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "TransitionTime10": {
+           "atributos": {
+            "meanOpCost": "[180.69016342]",
+            "meanProduction": "[22.77499689]",
+            "meanQuality": "[24.63182285]",
+            "modeAtInit": "[1.]",
+            "seed": "[91000.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[10.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime20": {
+           "atributos": {
+            "meanOpCost": "[180.98801923]",
+            "meanProduction": "[22.78379018]",
+            "meanQuality": "[24.63721201]",
+            "modeAtInit": "[1.]",
+            "seed": "[91030.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[20.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime30": {
+           "atributos": {
+            "meanOpCost": "[180.8646461]",
+            "meanProduction": "[22.78517783]",
+            "meanQuality": "[26.21303823]",
+            "modeAtInit": "[1.]",
+            "seed": "[91060.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[30.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime40": {
+           "atributos": {
+            "meanOpCost": "[180.0818071]",
+            "meanProduction": "[22.79568743]",
+            "meanQuality": "[27.83314251]",
+            "modeAtInit": "[1.]",
+            "seed": "[90000.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[40.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          }
+         }
+        },
+        "Mode1ToMode3": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "TransitionTime20": {
+           "atributos": {
+            "meanOpCost": "[45.62193753]",
+            "meanProduction": "[19.53533925]",
+            "meanQuality": "[78.92935914]",
+            "modeAtInit": "[1.]",
+            "seed": "[91031.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[20.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime30": {
+           "atributos": {
+            "meanOpCost": "[43.77844965]",
+            "meanProduction": "[19.72287779]",
+            "meanQuality": "[77.53092254]",
+            "modeAtInit": "[1.]",
+            "seed": "[91061.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[30.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime40": {
+           "atributos": {
+            "meanOpCost": "[47.06561375]",
+            "meanProduction": "[19.90552783]",
+            "meanQuality": "[76.12773754]",
+            "modeAtInit": "[1.]",
+            "seed": "[90001.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[40.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          }
+         }
+        },
+        "Mode1ToMode4": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "TransitionTime10": {
+           "atributos": {
+            "meanOpCost": "[240.2860704]",
+            "meanProduction": "[30.63440461]",
+            "meanQuality": "[53.49416953]",
+            "modeAtInit": "[1.]",
+            "seed": "[91002.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[10.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime20": {
+           "atributos": {
+            "meanOpCost": "[241.00720479]",
+            "meanProduction": "[30.63517235]",
+            "meanQuality": "[53.51729494]",
+            "modeAtInit": "[1.]",
+            "seed": "[91032.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[20.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime30": {
+           "atributos": {
+            "meanOpCost": "[240.33625757]",
+            "meanProduction": "[30.63840502]",
+            "meanQuality": "[53.53094645]",
+            "modeAtInit": "[1.]",
+            "seed": "[91062.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[30.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime40": {
+           "atributos": {
+            "meanOpCost": "[241.71753172]",
+            "meanProduction": "[30.63727942]",
+            "meanQuality": "[53.5371412]",
+            "modeAtInit": "[1.]",
+            "seed": "[90002.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[40.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          }
+         }
+        },
+        "Mode1ToMode5": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "TransitionTime10": {
+           "atributos": {
+            "meanOpCost": "[195.11441728]",
+            "meanProduction": "[23.34705395]",
+            "meanQuality": "[24.67409943]",
+            "modeAtInit": "[1.]",
+            "seed": "[91003.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[10.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime20": {
+           "atributos": {
+            "meanOpCost": "[195.14107783]",
+            "meanProduction": "[23.31977781]",
+            "meanQuality": "[24.67445987]",
+            "modeAtInit": "[1.]",
+            "seed": "[91033.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[20.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime30": {
+           "atributos": {
+            "meanOpCost": "[191.91743827]",
+            "meanProduction": "[23.30487513]",
+            "meanQuality": "[26.23527984]",
+            "modeAtInit": "[1.]",
+            "seed": "[91063.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[30.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime40": {
+           "atributos": {
+            "meanOpCost": "[193.23561856]",
+            "meanProduction": "[23.28394291]",
+            "meanQuality": "[27.85744117]",
+            "modeAtInit": "[1.]",
+            "seed": "[90003.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[40.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          }
+         }
+        },
+        "Mode1ToMode6": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "TransitionTime20": {
+           "atributos": {
+            "meanOpCost": "[48.80298127]",
+            "meanProduction": "[20.98479318]",
+            "meanQuality": "[78.85462044]",
+            "modeAtInit": "[1.]",
+            "seed": "[91034.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[20.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime30": {
+           "atributos": {
+            "meanOpCost": "[43.75539255]",
+            "meanProduction": "[21.09778656]",
+            "meanQuality": "[77.47171752]",
+            "modeAtInit": "[1.]",
+            "seed": "[91064.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[30.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          },
+          "TransitionTime40": {
+           "atributos": {
+            "meanOpCost": "[52.45071398]",
+            "meanProduction": "[21.2086381]",
+            "meanQuality": "[76.08733631]",
+            "modeAtInit": "[1.]",
+            "seed": "[90004.]",
+            "simTerminatedSuccessfully": "[1]",
+            "tRampSetpoint": "[40.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2001,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              2000,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "SimulationStopped": {
+       "atributos": {},
+       "tipo": "grupo",
+       "hijos": {
+        "Mode1ToMode3": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "TransitionTime10": {
+           "atributos": {
+            "meanOpCost": "[nan]",
+            "meanProduction": "[21.42643003]",
+            "meanQuality": "[62.12951869]",
+            "modeAtInit": "[1.]",
+            "seed": "[91001.]",
+            "simTerminatedSuccessfully": "[0]",
+            "tRampSetpoint": "[10.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              807,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              808,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              807,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          }
+         }
+        },
+        "Mode1ToMode6": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "TransitionTime10": {
+           "atributos": {
+            "meanOpCost": "[nan]",
+            "meanProduction": "[21.42593844]",
+            "meanQuality": "[64.91260245]",
+            "modeAtInit": "[1.]",
+            "seed": "[91004.]",
+            "simTerminatedSuccessfully": "[0]",
+            "tRampSetpoint": "[10.]"
+           },
+           "tipo": "grupo",
+           "hijos": {
+            "additional_meas": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              936,
+              32
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "economic_data": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              937,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "idv_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              28
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "processdata": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              936,
+              54
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "setpoint_init": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              3,
+              12
+             ],
+             "dtype": "float64",
+             "chunks": null
+            },
+            "time_info": {
+             "atributos": {},
+             "tipo": "dataset",
+             "forma": [
+              1,
+              5
+             ],
+             "dtype": "float64",
+             "chunks": null
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "SingleFault": {
+     "atributos": {},
+     "tipo": "grupo",
+     "hijos": {
+      "SimulationCompleted": {
+       "atributos": {},
+       "tipo": "grupo",
+       "hijos": {
+        "IDV#  [x28: IDV1 .. IDV28]": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "Mode1_IDVInfo_1_25": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "Run#  [x100: Run1 .. Run100]": {
+             "atributos": {
+              "meanOpCost": "[113.60303924]",
+              "meanProduction": "[22.88925556]",
+              "meanQuality": "[53.79616293]",
+              "modeAtInit": "[1.]",
+              "seed": "[1103738.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "Mode1_IDVInfo_1_50": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "Run#  [x100: Run1 .. Run100]": {
+             "atributos": {
+              "meanOpCost": "[113.06123549]",
+              "meanProduction": "[22.88889287]",
+              "meanQuality": "[53.80599648]",
+              "modeAtInit": "[1.]",
+              "seed": "[347639.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "Mode1_IDVInfo_1_75": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "Run#  [x100: Run1 .. Run100]": {
+             "atributos": {
+              "meanOpCost": "[112.22370233]",
+              "meanProduction": "[22.88760646]",
+              "meanQuality": "[53.79362176]",
+              "modeAtInit": "[1.]",
+              "seed": "[367406.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "Mode1_IDVInfo_1_100": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "Run#  [x200: Run1 .. Run200]": {
+             "atributos": {
+              "meanOpCost": "[111.62970975]",
+              "meanProduction": "[22.88999018]",
+              "meanQuality": "[53.80169892]",
+              "modeAtInit": "[1.]",
+              "seed": "[21812.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[1.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "SimulationStopped": {
+       "atributos": {},
+       "tipo": "grupo",
+       "hijos": {
+        "IDV6": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "Mode1_IDVInfo_6_100": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "Run#  [x200: Run1 .. Run200]": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.3325175]",
+              "meanQuality": "[55.9335561]",
+              "modeAtInit": "[1.]",
+              "seed": "[32216.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[1.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                743,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                743,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                743,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "SpVariation": {
+     "atributos": {},
+     "tipo": "grupo",
+     "hijos": {
+      "SimulationCompleted": {
+       "atributos": {},
+       "tipo": "grupo",
+       "hijos": {
+        "SP#  [x12: SP1 .. SP12]": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "tRamp_0": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]": {
+             "atributos": {
+              "meanOpCost": "[93.50659762]",
+              "meanProduction": "[20.41018012]",
+              "meanQuality": "[53.79087697]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010000.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_10": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]": {
+             "atributos": {
+              "meanOpCost": "[93.57866203]",
+              "meanProduction": "[20.40593169]",
+              "meanQuality": "[53.78837919]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010001.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[10.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_20": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]": {
+             "atributos": {
+              "meanOpCost": "[94.03518594]",
+              "meanProduction": "[20.51717861]",
+              "meanQuality": "[53.79016262]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010002.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[20.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_30": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]": {
+             "atributos": {
+              "meanOpCost": "[93.40163705]",
+              "meanProduction": "[20.64878385]",
+              "meanQuality": "[53.78890972]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010003.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[30.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_40": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]": {
+             "atributos": {
+              "meanOpCost": "[94.08352821]",
+              "meanProduction": "[20.77930159]",
+              "meanQuality": "[53.7930597]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010004.]",
+              "simTerminatedSuccessfully": "[1]",
+              "tRampSetpoint": "[40.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2001,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                2000,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "SimulationStopped": {
+       "atributos": {},
+       "tipo": "grupo",
+       "hijos": {
+        "SP5": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "tRamp_0": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude110": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[23.05583307]",
+              "meanQuality": "[53.72175935]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010000.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                717,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                718,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                717,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude115": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[23.05938762]",
+              "meanQuality": "[53.7401522]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010000.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                716,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                717,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                716,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_10": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude110": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.99386648]",
+              "meanQuality": "[53.7137]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010001.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[10.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                742,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                743,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                742,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude115": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[23.02019195]",
+              "meanQuality": "[53.55931588]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010001.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[10.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                723,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                724,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                723,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_20": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude110": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.91472701]",
+              "meanQuality": "[53.71662301]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010002.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[20.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                884,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                885,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                884,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude115": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.95832514]",
+              "meanQuality": "[53.53608508]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010002.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[20.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                790,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                791,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                790,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_30": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude110": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.89628194]",
+              "meanQuality": "[53.75672629]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010003.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[30.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1025,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1026,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1025,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude115": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.91584367]",
+              "meanQuality": "[53.68404933]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010003.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[30.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                886,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                887,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                886,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_40": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude110": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.90221683]",
+              "meanQuality": "[53.75941339]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010004.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[40.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1171,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1172,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1171,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude115": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.91532084]",
+              "meanQuality": "[53.75018297]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010004.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[40.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                982,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                983,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                982,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "SP9": {
+         "atributos": {},
+         "tipo": "grupo",
+         "hijos": {
+          "tRamp_0": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude85": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[nan]",
+              "meanQuality": "[nan]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010000.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                602,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                603,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                602,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude90": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[nan]",
+              "meanQuality": "[nan]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010000.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                604,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                605,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                604,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude115": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[nan]",
+              "meanQuality": "[nan]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010000.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[0.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                674,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                675,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                674,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          },
+          "tRamp_10": {
+           "atributos": {},
+           "tipo": "grupo",
+           "hijos": {
+            "SpMagnitude85": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.29621818]",
+              "meanQuality": "[55.14286508]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010001.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[10.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                782,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                783,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                782,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            },
+            "SpMagnitude115": {
+             "atributos": {
+              "meanOpCost": "[nan]",
+              "meanProduction": "[22.93293063]",
+              "meanQuality": "[53.96659396]",
+              "modeAtInit": "[1.]",
+              "seed": "[3010001.]",
+              "simTerminatedSuccessfully": "[0]",
+              "tRampSetpoint": "[10.]"
+             },
+             "tipo": "grupo",
+             "hijos": {
+              "additional_meas": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                962,
+                32
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "economic_data": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                963,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "idv_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                28
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "processdata": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                962,
+                54
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "setpoint_init": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                3,
+                12
+               ],
+               "dtype": "float64",
+               "chunks": null
+              },
+              "time_info": {
+               "atributos": {},
+               "tipo": "dataset",
+               "forma": [
+                1,
+                5
+               ],
+               "dtype": "float64",
+               "chunks": null
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "Processdata_Labels": {
+   "atributos": {},
+   "tipo": "dataset",
+   "forma": [
+    54
+   ],
+   "dtype": "object",
+   "chunks": [
+    2
+   ]
+  }
+ }
+}

@@ -1,0 +1,296 @@
+%% Supplementary Material — JPROCONT-D-26-01014 (revised)
+%% Compile with pdfLaTeX + BibTeX (uses referencias.bib)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\N}{\mathcal{N}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand{\tablaS}[1]{\setcounter{table}{\numexpr#1-1\relax}}
+
+\title{Supplementary Material for\\ ``Retrain or react? A Bayes-risk decision layer for the retraining dilemma in data-driven process monitoring''}
+\author{E. Tocto Cano, A. R. Condori-Coaquira, C. M. Coaquira Tuco, J. L. L\'opez-Gonzales}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent All numbers in this document are produced by the scripts that accompany the paper (\texttt{02\_scripts/07}--\texttt{17}); unless stated otherwise they refer to the held-out Tennessee Eastman (TEP) test partition and to the adopted version of the layer described in the main text. Section numbers S1--S8 are those cited in the main text.
+
+%% ---------------------------------------------------------------------------
+\section{Changes to the evidence model and decision rule}\label{sec:s1}
+
+The revision introduced three corrections to the layer, each evaluated separately before being combined (Table~\ref{tab:versions}):
+(i) a strict inequality for $\mathsf I$, so that ties at $p=p^\ast$ go to $\mathsf R$ and the stopping regions are disjoint when $d_L=d_U=0$;
+(ii) the prior of the layer is the base rate among alarmed episodes, $\pi_0^{A}$ (Eq.~3 of the main text), instead of $\pi_0$; and
+(iii) the Bayes factor is computed conditionally on the first block with an intercept prior centred at zero, instead of centring the intercept prior at $z_1$.
+
+Correction (i) changed only the cell $\kappa=1$, $\pi_0=0.5$; correction (iii) changed the AUC of the temporal evidence by at most 0.003 and no decision at the two cells examined. Correction (ii) is the one with an effect: it changes the decision of BRP-TS in 8.8\% of the TEP test alarms and 7.7\% of the 3W alarms at $\kappa=10$, $\pi_0=0.2$, and raises the worst-case regret of BRP-TS from 9.0\% to 11.5\%, while it lowers that of BRP-T from 29.2\% to 26.1\%. All results in the main text use the combined version (V4).
+
+\tablaS{5}
+\begin{table}[htbp]
+\caption{Worst-case regret over the 35 cells (\%) for each version of the layer. V0: as originally submitted; V1: strict tie rule; V2: prior at the alarm $\pi_0^{A}$; V3: Bayes factor conditional on $z_1$; V4: all corrections (adopted). 3W-recal.: label-free noise rescaling.}\label{tab:versions}
+\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Data & Policy & V0 & V1 & V2 & V3 & V4 \\
+\midrule
+TEP test & P5 Contribution $S$ & 29.0 & 29.0 & 31.8 & 29.0 & 31.9 \\
+         & P6 BRP-T            & 29.2 & 29.2 & 26.1 & 29.2 & 26.1 \\
+         & P7 BRP-TS           &  9.0 &  9.0 & 11.8 &  9.0 & 11.5 \\
+3W       & P6, P7              & 60.6 & 60.6 & 60.6 & 60.6 & 60.6 \\
+3W-recal.& P7 BRP-TS           & 91.0 & 91.0 & 62.5 & 91.0 & 62.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Continuous stirred-tank reactor}\label{sec:s2}
+
+\paragraph{Model.} The non-isothermal CSTR with feedback temperature control of Yoon and MacGregor \cite[Appendix, Tables A.1--A.2]{yoon2001thesis} was implemented exactly as specified by Godoy et al.\ \cite[Eq.~33 and Table~5]{godoy2013pls}, whose parameters, steady state and PI tuning coincide with those of the original thesis:
+\begin{align*}
+\frac{dC_A}{dt}&=\frac{F}{V}(C_{A0}-C_A)-k\,C_A,\qquad k=k_0e^{-E/(RT)},\qquad F=F_A+F_S,\quad C_{A0}=\frac{C_{AA}F_A+C_{AS}F_S}{F},\\
+\frac{dT}{dt}&=\frac{F}{V}(T_0-T)-\frac{aF_C^{b+1}}{\bigl(F_C+\frac{aF_C^{b}}{2\rho_CC_{pc}}\bigr)V\rho C_p}(T-T_C)+\frac{(-\Delta H_r)}{\rho C_p}k\,C_A,\qquad b=0.5,
+\end{align*}
+with $V=1$\,m$^3$, $\rho=\rho_C=10^6$\,g/m$^3$, $E/R=8330.1$\,K, $C_p=C_{pc}=1$\,cal/(g\,K), $k_0=10^{10}$\,min$^{-1}$, $a=1.678\times10^6$ and $\Delta H_r=-1.3\times10^7$\,cal/kmol. The steady state is $T=368.25$\,K, $C_A=0.8$\,kmol/m$^3$, $F_C=15$\,m$^3$/min, with $F_A=0.1$, $F_S=0.9$, $C_{AA}=19.1$, $C_{AS}=0.1$, $T_0=370$\,K and $T_C=365$\,K; the derivatives vanish at this point. A PI controller in velocity form manipulates $F_C$ to hold the \emph{measured} reactor temperature at its set-point ($K_C=-1.5$, $T_I=5$\,min), so that a fault of the temperature sensor propagates through the loop. $C_{AA}$, $F_S$, $C_{AS}$, $T_0$ and $T_C$ follow AR(1) disturbances and all ten variables ($F_A$, $C_{AA}$, $F_S$, $C_{AS}$, $T_0$, $T_C$, $F_C$, $C_A$, $T$, $Q$) carry Gaussian measurement noise, with the coefficients and variances of \cite[Table~5]{godoy2013pls}.
+
+\paragraph{Choices made by the authors.} Fourth-order Runge--Kutta integration with a 0.1\,min step and inputs held within each 1\,min sample; $F_C$ bounded to $[0.5,60]$\,m$^3$/min, so that severe faults can exceed the control capacity, as in \cite{pilario2018cvda}; 300\,min of warm-up discarded; training window of 500\,min; event at minute 700; records of 1600\,min; 30 runs per scenario with seeds that depend only on the run and the scenario index. Partitions by run: 1--15 training, 16--20 validation, 21--30 test.
+
+\tablaS{6}
+\begin{table}[htbp]
+\caption{Reactor scenarios (30 runs each; 960 episodes with the 30 normal runs). Magnitudes in bold are those used in the cited sources.}\label{tab:cstrscen}
+\centering\small
+\begin{tabular}{p{0.20\linewidth}p{0.36\linewidth}p{0.36\linewidth}}
+\toprule
+Class & Scenario & Magnitudes \\
+\midrule
+Fault (abrupt) & Bias of the $T_0$ sensor \cite{godoy2013pls} & $+1.2$, $\mathbf{+2.4}$, $+3.6$\,K \\
+Fault (abrupt) & Bias of the $T$ sensor, inside the loop \cite{godoy2013pls} & $+0.75$, $\mathbf{+1.5}$, $+2.25$\,K \\
+Fault (progressive) & Catalyst decay, $k_0r^{t}$ \cite{godoy2013pls,pilario2018cvda} & $r=0.9995$, $\mathbf{0.999}$, $0.998$ per min \\
+Fault (progressive) & Jacket fouling, $a\,e^{-\delta t}$ \cite{pilario2018cvda} & $\delta=0.0005$, $\mathbf{0.001}$, $0.002$ per min \\
+Fault (sensor drift) & Drift of the $T$ sensor \cite{pilario2018cvda,pilario2019mkcvda} & $0.005$, $\mathbf{0.01}$, $\mathbf{0.05}$\,K/min \\
+\midrule
+Legitimate (step) & Set-point of $T$ & $-1$, $-0.5$, $+0.5$, $+1$\,K \\
+Legitimate (step) & Production rate $F_A$ & $\times0.85$, $\times1.15$ \\
+Legitimate (step) & Feed grade $C_{AA}$ & $\times0.95$, $\times1.05$ \\
+Legitimate (ramp) & Set-point of $T$ & $\pm1$\,K in 60 and 120\,min \\
+Legitimate (ramp) & Production rate $F_A$ & $\times0.85$, $\times1.15$ in 120\,min \\
+Legitimate (ramp) & Feed grade $C_{AA}$ & $\times0.95$, $\times1.05$ in 120\,min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why set-point changes are limited to $\pm1$\,K.} With the fixed PI tuning, a $-2$\,K step drove the coolant flow to a mean of 58.7\,m$^3$/min against the 60\,m$^3$/min bound and a $+2$\,K step made the loop oscillate (checked on ten runs). A plant would not execute such changes with that tuning, so they were not counted as legitimate changes. The $\pm1$\,K range matches the set-points that Yoon treated as normal operation of the same reactor (367.3 and 369.3 against a base of 368.3) \cite[p.~140]{yoon2001thesis}.
+
+\paragraph{Calibration on the reactor.} With the reactor's training runs, $\rho=0.41$, $\sigma^2_\F=0.107$ and $\sigma^2_\D=0.103$, and the recalibration scale of the Bayes factor was $a=-0.019$ (BRP-T) and $-0.022$ (BRP-TS, with $c=1.30$ for the spatial evidence). Detection rates in training were $d_\F=0.970$ and $d_\D=0.883$. These values show directly that assumption A2 of the main text does not hold in this process and that the spatial evidence carries the discrimination.
+
+%% ---------------------------------------------------------------------------
+\section{Implementation of the benchmarks}\label{sec:s3}
+
+\paragraph{Moving-window PCA (P3).} Following Wang et al.\ \cite{wang2005mwpca}, the model used to monitor block $s$ is the one identified $N$ blocks earlier. The window is initialised with the training window. After each block, the samples of the block that lie $N$ blocks behind and were in control are appended and the oldest samples are dropped; the model is refitted only when the window contains at least $\max(10,m+2)$ in-control samples, otherwise the previous model is kept. The control limit keeps the ratio between the cross-validated limit and the $g\chi^2_h$ limit of the training model. $N\in\{1,5,20\}$ blocks and the update parameter were tuned on the training partition with the same cost objective as the other policies.
+
+\paragraph{Recursive PCA (P1, P2).} Mean, variance and covariance are updated recursively \cite{li2000recursive}; P1 updates on every sample and retrains on every alarm, P2 updates only below the limit and intervenes on alarm.
+
+\paragraph{ADWIN (P4).} ADWIN \cite{bifet2007adwin} runs on the SPE of the static model with $\delta$ tuned in $[0.002,0.2]$; if it signals a change before the alarm, the policy retrains; otherwise it intervenes.
+
+\paragraph{Contribution rule (P5) and PR.} P5 retrains if the dispersion index $S$ at the alarm exceeds a threshold tuned for each cell \cite{anzai2026nnv}; PR retrains on every alarm of the static monitor and is used only in the common-monitor comparison.
+
+%% ---------------------------------------------------------------------------
+\section{Sensitivity and misspecification of the economic inputs}\label{sec:s4}
+
+Table~\ref{tab:sensitivity} reports the sensitivity of BRP-TS in the ambiguous cell $\kappa=10$, $\pi_0=0.1$ with its thresholds fixed. Table~\ref{tab:misspec} reports the regret when the plant calibrates every policy for a mis-estimated $(\hat\kappa,\hat\pi_0)$ and is evaluated at the true values.
+
+\tablaS{1}
+\begin{table}[htbp]
+\caption{Sensitivity of BRP-TS to its hyperparameters and ablations (TEP test, $\kappa=10$, $\pi_0=0.1$, thresholds fixed at the calibrated $(d_L,d_U)=(\infty,1)$).}\label{tab:sensitivity}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Variant & $J$ & $\Delta J$ (\%) & Changed (\%) \\
+\midrule
+calibrated & 0.936 & +0.0 & 0.0 \\
+prior means $\times$0.5 & 1.012 & +8.0 & 5.0 \\
+prior means $\times$2 & 0.961 & +2.6 & 5.3 \\
+prior variances $\times$0.25 & 0.946 & +1.1 & 0.3 \\
+prior variances $\times$4 & 0.940 & +0.4 & 1.3 \\
+$T_b$ grid $-$50\% & 0.934 & -0.3 & 3.3 \\
+$T_b$ grid +50\% & 1.009 & +7.8 & 4.8 \\
+common residual variance & 1.211 & +29.3 & 17.1 \\
+$\omega=0.5$ & 0.961 & +2.6 & 2.3 \\
+$\omega=0$ (no spatial evidence) & 1.117 & +19.3 & 18.3 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\tablaS{2}
+\begin{table}[htbp]
+\caption{Regret when the plant mis-estimates the cost ratio and the base rate: policies are calibrated for $(\hat\kappa,\hat\pi_0)$ with $\hat\kappa\in\{\kappa/2,\kappa,2\kappa\}$ and the odds of $\hat\pi_0$ scaled by $\{1/2,1,2\}$, and evaluated at the true $(\kappa,\pi_0)$; worst case and mean over the 35 cells and the nine error combinations (\%).}\label{tab:misspec}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{TEP test} & \multicolumn{2}{c}{3W wells} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Policy & Max & Mean & Max & Mean \\
+\midrule
+P0 Static & 256.8 & 35.1 & 281.2 & 57.2 \\
+P1 Always adapt & 387.0 & 144.3 & 982.3 & 369.7 \\
+P2 Recursive (freeze) & 214.2 & 48.6 & 726.1 & 357.7 \\
+P3 MWPCA & 325.5 & 54.3 & 305.3 & 48.4 \\
+P4 ADWIN retrain & 134.4 & 46.0 & 281.0 & 93.2 \\
+P5 Contribution $S$ & 72.6 & 9.4 & 95.6 & 38.4 \\
+P6 BRP-T & 65.6 & 6.5 & 135.8 & 27.5 \\
+P7 BRP-TS & 58.8 & 4.7 & 145.0 & 34.8 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Residual diagnostics and robustness of the evidence to the noise model}\label{sec:s5}
+
+For each trajectory of $n=20$ blocks, the residuals of the better of the two fitted models were tested for normality (Shapiro--Wilk), for autocorrelation left after the AR(1) (Ljung--Box), for an AR(2) structure (BIC) and for heteroscedasticity (ratio of the variances of the second and first halves). Table~\ref{tab:noise} summarises the results; Fig.~\ref{fig:qq} shows the pooled quantiles. The residuals of the TEP test trajectories had excess kurtosis 0.39 (faults) and 0.23 (legitimate changes), and their variance tended to decrease along the trajectory (median ratio 0.36--0.57).
+
+To quantify the effect of these departures, trajectories were simulated from the calibrated model with $n=20$ blocks and the same number of fault and legitimate-change trajectories as in training, replacing the Gaussian AR(1) errors by: Student-$t$ innovations with 5 and 3 degrees of freedom (unit variance); AR(2) errors with $\phi_2=0.3$ and the same lag-1 structure; and a variance that increases or decreases linearly along the trajectory (same mean variance). The evidence was computed with the unchanged (Gaussian AR(1)) model.
+
+\tablaS{7}
+\begin{table}[htbp]
+\caption{Residual diagnostics (fraction of trajectories, \%) and AUC of the temporal evidence on simulated trajectories under alternative noise models.}\label{tab:noise}
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Data & Class & $N$ & Non-normal & Ljung--Box after AR(1) & AR(2) preferred \\
+\midrule
+TEP train & Fault & 363 & 30.6 & 44.1 & 55.4 \\
+TEP train & Legitimate & 144 & 18.8 & 50.0 & 54.9 \\
+TEP test & Fault & 246 & 31.7 & 42.3 & 50.4 \\
+TEP test & Legitimate & 95 & 22.1 & 27.4 & 48.4 \\
+3W & Fault & 50 & 28.0 & 28.0 & 40.0 \\
+3W & Legitimate & 8 & 25.0 & 12.5 & 37.5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+\begin{tabular}{lrrr}
+\toprule
+Simulated noise & AUC, $n=5$ & $n=10$ & $n=20$ \\
+\midrule
+Gaussian AR(1) (model) & 0.919 & 0.970 & 0.994 \\
+Student-$t_5$ & 0.904 & 0.944 & 0.980 \\
+Student-$t_3$ & 0.885 & 0.917 & 0.949 \\
+AR(2) & 0.922 & 0.966 & 0.994 \\
+Increasing variance & 0.922 & 0.967 & 0.994 \\
+Decreasing variance & 0.914 & 0.966 & 0.993 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figuras/fig_qq_residuos.pdf}
+\caption{Normal quantile plot of the standardised residuals of the post-alarm trajectories (TEP test).}\label{fig:qq}
+\end{figure}
+
+%% ---------------------------------------------------------------------------
+\section{Number of principal components}\label{sec:s6}
+
+\tablaS{8}
+\begin{table}[htbp]
+\caption{Effect of the cumulative-variance threshold used to select the number of components (TEP test, common static monitor). Worst-case / mean regret over the 35 cells (\%) and mean time between false alarms of the static monitor. The monitoring statistic before the alarm is identical across policies (checked: maximum difference in $z_j$ equal to zero).}\label{tab:cpv}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+ & CPV 85\% & CPV 90\% & CPV 95\% \\
+\midrule
+ARL$_0$ (h) & 543 & 391 & 136 \\
+\midrule
+P0 Static & 255.4 / 35.5 & 256.8 / 35.1 & 251.2 / 32.5 \\
+PR Retrain on alarm & 304.0 / 110.4 & 322.9 / 113.8 & 299.0 / 106.9 \\
+P4 ADWIN retrain & 125.4 / 51.1 & 134.4 / 45.3 & 110.2 / 36.4 \\
+P5 Contribution $S$ & 33.9 / 5.2 & 31.9 / 5.7 & 20.6 / 5.1 \\
+P6 BRP-T & 23.6 / 3.0 & 26.1 / 2.6 & 17.1 / 2.2 \\
+P7 BRP-TS & 8.0 / 1.2 & 11.5 / 0.7 & 16.6 / 1.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Monitoring after the decision and stress tests}\label{sec:s7}
+
+\paragraph{Monitoring after the decision.} For every TEP test episode, the frozen model and the model refitted on the 20\,h window that starts at the estimated end of the transition ($\hat\jmath_s$) were run on the rest of the record (Table~\ref{tab:post}).
+
+\tablaS{3}
+\begin{table}[htbp]
+\caption{Monitoring after the decision (Tennessee Eastman, test). Fraction of post-decision samples above the limit with the frozen model and with the model refitted on the 20\,h after the estimated end of the transition, fraction of episodes that alarm again after the refit, and median time to the new alarm.}\label{tab:post}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Samples above limit (\%)} & Re-alarm & Median \\
+\cmidrule(lr){3-4}
+Episode type & $N$ & Frozen & Refitted & (\%) & (h) \\
+\midrule
+Fault, abrupt & 162 & 100 & 0.4 & 4 & 11.0 \\
+Fault, progressive (IDV13) & 40 & 100 & 0.2 & 35 & 7.8 \\
+Fault, sticking valve & 40 & 100 & 0.8 & 5 & 22.4 \\
+Set-point step & 16 & 100 & 0.0 & 0 & -- \\
+Set-point ramp, 10\,h & 22 & 100 & 0.0 & 0 & -- \\
+Set-point ramp, 20\,h & 16 & 100 & 0.0 & 0 & -- \\
+Set-point ramp, 30\,h & 15 & 100 & 0.0 & 13 & 6.5 \\
+Set-point ramp, 40\,h & 16 & 100 & 1.4 & 44 & 4.9 \\
+Mode transition & 8 & 100 & 15.3 & 50 & 8.0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Stress tests.} On the twenty normal TEP test runs, sensor faults were injected from the event time $t_0$ on each of three measured variables $j$: a smooth additive drift $k\,s_j(t-t_0)/10\,\mathrm{h}$ and an increase of the noise standard deviation by $k\,s_j\min\{1,(t-t_0)/10\,\mathrm{h}\}$, with $s_j$ the reference standard deviation and $k\in\{3,6\}$. The same drift was also added to the legitimate changes of the test partition, so that a fault and a change occur together. All policies were applied as calibrated on the training partition (Table~\ref{tab:stress}). A model-adequacy check flagged an episode when the larger of the two marginal likelihoods, or the normalised residual, fell beyond the 1st or 99th percentile of the training trajectories at the same $n$; it flagged 1.2\% of the training trajectories by construction and none of the stress episodes at $n=10$ or $n=20$.
+
+\tablaS{4}
+\begin{table}[htbp]
+\caption{Stress tests outside the hypotheses (Tennessee Eastman test runs). Faults injected on three sensors with magnitude $k$ (reference standard deviations at the end of the episode): fraction detected and fraction retrained on (masked), averaged over the 35 cells (\%). In the last two rows the event is a legitimate change, and retraining is the correct action.}\label{tab:stress}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Scenario & $k$ & Detected & P4 & P5 & P6 & P7 \\
+\midrule
+Legit. change + sensor drift & 3 & 97 & 78 & 38 & 36 & 41 \\
+Legit. change + sensor drift & 6 & 100 & 77 & 39 & 38 & 42 \\
+Legit. change alone (control) & 0 & 81 & 76 & 31 & 31 & 34 \\
+Smooth sensor drift & 3 & 98 & 100 & 46 & 30 & 41 \\
+Smooth sensor drift & 6 & 100 & 99 & 43 & 32 & 40 \\
+Sensor noise increase & 3 & 70 & 96 & 26 & 20 & 17 \\
+Sensor noise increase & 6 & 85 & 97 & 28 & 24 & 19 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Recalibration on held-out wells}\label{sec:s8}
+
+The 3W wells were split into five folds. For each fold, the post-alarm noise scale (label-free) and/or the decision thresholds (with labels) were estimated on the other four folds and the layer was evaluated on the held-out fold; P0, P4, P5 and PR were re-tuned on the same folds, and all policies share the static monitor (Table~\ref{tab:recal}).
+
+\tablaS{9}
+\begin{table}[htbp]
+\caption{3W wells, common static monitor, leave-wells-out recalibration. Left: worst-case / mean regret over the 35 cells (\%). Right: regret relative to the best re-tuned benchmark at $\kappa=10$, $\pi_0=0.1$, median and 95\% interval of a well-level bootstrap (1000 resamples).}\label{tab:recal}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Map} & \multicolumn{2}{c}{Bootstrap, $\kappa=10$, $\pi_0=0.1$} \\
+Variant & BRP-T & BRP-TS & BRP-T & BRP-TS \\
+\midrule
+Transferred & 22.8 / 1.5 & 46.2 / 8.6 & $+7.1$ [$+3.6$, $+60.2$] & $+17.8$ [$+3.9$, $+41.3$] \\
+Noise scale only & 16.9 / 1.1 & 62.5 / 13.7 & $+5.1$ [$+3.6$, $+56.2$] & $+13.6$ [$+2.3$, $+40.8$] \\
+Thresholds only & 3.6 / 0.3 & 27.2 / 2.7 & $-7.6$ [$-37.6$, $+27.1$] & $+1.0$ [$-7.1$, $+20.8$] \\
+Scale and thresholds & 13.7 / 0.4 & 18.3 / 2.6 & $-4.9$ [$-13.7$, $+33.7$] & $+20.7$ [$-7.7$, $+56.1$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent In the same comparisons, the re-tuned contribution rule reached a worst-case regret of 21--36\% and always intervening (re-tuned P0) 281\%.
+
+\bibliographystyle{unsrtnat}
+\bibliography{referencias}
+\end{document}

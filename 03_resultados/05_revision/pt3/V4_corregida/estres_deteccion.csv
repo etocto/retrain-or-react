@@ -1,0 +1,8 @@
+escenario,k,alarma
+cambio_mas_deriva,3.0,0.9745762711864406
+cambio_mas_deriva,6.0,1.0
+control_sin_falla,0.0,0.8050847457627118
+deriva_sensor,3.0,0.9833333333333333
+deriva_sensor,6.0,1.0
+ruido_sensor,3.0,0.7
+ruido_sensor,6.0,0.85

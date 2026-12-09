@@ -1,0 +1,42 @@
+%% ==========================================================================
+%%  Preámbulo común de la versión revisada (limpia y con cambios marcados).
+%%  manuscript_revised.tex  -> \marcasfalse (versión limpia)
+%%  manuscript_marked.tex   -> \marcastrue  (cambios en azul; texto eliminado en rojo tachado)
+%%  Compilar en Overleaf con pdfLaTeX + BibTeX.
+%% ==========================================================================
+%% \documentclass is declared in the main file (manuscript_marked.tex / manuscript_revised.tex)
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{xcolor}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\N}{\mathcal{N}}
+\newtheorem{proposition}{Proposition}
+\newdefinition{rmk}{Remark}
+\newproof{pf}{Proof}
+
+%% --- Marcas de revisión ------------------------------------------------------
+%% \ins{...}  texto nuevo o modificado
+%% \del{...}  texto eliminado (no debe contener saltos de párrafo)
+%% \revfloat  al inicio de una tabla o figura nueva o modificada
+\definecolor{revazul}{RGB}{0,70,190}
+\definecolor{revrojo}{RGB}{190,0,0}
+\newcommand{\textrevfallback}[1]{[#1]}
+\ifmarcas
+  \IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}\let\tachar\sout}{\let\tachar\textrevfallback}
+  \newcommand{\ins}[1]{{\color{revazul}#1}}
+  \newcommand{\delcref}[1]{\mbox{\crefORIG{#1}}}
+  \newcommand{\del}[1]{\relax\ifmmode{\color{revrojo}\text{\tachar{$#1$}}}\else{\color{revrojo}\let\crefORIG\cref\let\cref\delcref\tachar{#1}}\fi}
+  \newcommand{\revfloat}{\color{revazul}}
+\else
+  \newcommand{\ins}[1]{#1}
+  \newcommand{\del}[1]{}
+  \newcommand{\revfloat}{}
+\fi

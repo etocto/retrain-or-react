@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\caption{Monitoring after the decision (Tennessee Eastman, test). Fraction of post-decision samples above the limit with the frozen model and with the model refitted on the 20\,h after the estimated end of the transition, fraction of episodes that alarm again after the refit, and median time to the new alarm.}\label{tab:post}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Samples above limit (\%)} & Re-alarm & Median \\
+\cmidrule(lr){3-4}
+Episode type & $N$ & Frozen & Refitted & (\%) & (h) \\
+\midrule
+Fault, abrupt & 162 & 100 & 0.4 & 4 & 11.0 \\
+Fault, progressive (IDV13) & 40 & 100 & 0.2 & 35 & 7.8 \\
+Fault, sticking valve & 40 & 100 & 0.8 & 5 & 22.4 \\
+Set-point step & 16 & 100 & 0.0 & 0 & -- \\
+Set-point ramp, 10\,h & 22 & 100 & 0.0 & 0 & -- \\
+Set-point ramp, 20\,h & 16 & 100 & 0.0 & 0 & -- \\
+Set-point ramp, 30\,h & 15 & 100 & 0.0 & 13 & 6.5 \\
+Set-point ramp, 40\,h & 16 & 100 & 1.4 & 44 & 4.9 \\
+Mode transition & 8 & 100 & 15.3 & 50 & 8.0 \\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,0 +1,106 @@
+PT4, versión V4_corregida. Cargando...
+  3W: 65 episodios, 18 pozos, pliegues ['0', '1', '2', '3', '4']
+  clase    deriva  falla
+  pliegue               
+  0.0           3      5
+  1.0           0     20
+  2.0           0      9
+  3.0           0      5
+  4.0           5     18
+  pliegue 0: factor de escala (sin etiquetas, otros pozos) = 0.1362
+  pliegue 1: factor de escala (sin etiquetas, otros pozos) = 0.0465
+  pliegue 2: factor de escala (sin etiquetas, otros pozos) = 0.0650
+  pliegue 3: factor de escala (sin etiquetas, otros pozos) = 0.0855
+  pliegue 4: factor de escala (sin etiquetas, otros pozos) = 0.2127
+    kappa = 1 listo (12 s)
+    kappa = 2 listo (17 s)
+    kappa = 5 listo (22 s)
+    kappa = 10 listo (28 s)
+    kappa = 20 listo (33 s)
+    kappa = 50 listo (39 s)
+    kappa = 100 listo (44 s)
+
+ADVERTENCIA: el 3W tiene 8 cambios legítimos en 3 pozos (2 de 5 pliegues); los umbrales reajustados se apoyan en muy pocos cambios.
+
+Robustez sobre las 35 celdas (arrepentimiento máximo / medio / celdas ganadas):
+--- como_enviado (referencias transferidas)
+        politica  arrep_max  arrep_medio  celdas_ganadas
+     P6_conjunta      0.606        0.220              11
+  P6_solo_escala      0.606        0.231              10
+P6_solo_umbrales      0.606        0.213              13
+  P6_transferida      0.606        0.235              10
+     P7_conjunta      0.606        0.241              10
+  P7_solo_escala      0.606        0.301               1
+P7_solo_umbrales      0.606        0.230              10
+  P7_transferida      0.606        0.280               5
+  referencias (frente a P7_conjunta):
+      politica  arrep_max  arrep_medio  celdas_ganadas
+P0_transferida      2.812        0.558               0
+P1_transferida      9.823        3.681               0
+P2_transferida      7.261        3.523               0
+P3_transferida      3.053        0.450              25
+P4_transferida      2.810        0.918               0
+P5_transferida      0.803        0.345               0
+--- justa (referencias reajustadas en otros pozos)
+        politica  arrep_max  arrep_medio  celdas_ganadas
+     P6_conjunta      0.606        0.220               5
+  P6_solo_escala      0.606        0.231               0
+P6_solo_umbrales      0.606        0.216               3
+  P6_transferida      0.606        0.235               0
+     P7_conjunta      0.606        0.248               0
+  P7_solo_escala      0.625        0.358               0
+P7_solo_umbrales      0.606        0.244               1
+  P7_transferida      0.606        0.309               0
+  referencias (frente a P7_conjunta):
+     politica  arrep_max  arrep_medio  celdas_ganadas
+P0_reajustada      2.812        0.572               0
+P1_reajustada      9.823        3.641               0
+P2_reajustada      7.261        3.301               0
+P3_reajustada      2.770        0.326              25
+P4_reajustada      2.812        0.869               0
+P5_reajustada      0.606        0.239              10
+
+Caso base kappa=10, pi0=0.2:
+                      J  enmascaramiento  no_detectada  interv_falsa
+politica                                                            
+P6_transferida    2.032            0.000         0.088         1.000
+P6_solo_escala    2.032            0.000         0.088         1.000
+P6_solo_umbrales  2.032            0.000         0.088         1.000
+P6_conjunta       2.032            0.000         0.088         1.000
+P7_transferida    2.037            0.053         0.088         0.875
+P7_solo_escala    2.037            0.053         0.088         0.875
+P7_solo_umbrales  2.106            0.035         0.088         1.000
+P7_conjunta       2.106            0.035         0.088         1.000
+P0_transferida    2.032            0.000         0.088         1.000
+P0_reajustada     2.032            0.000         0.088         1.000
+P1_transferida    6.461            0.491         0.509         0.000
+P1_reajustada     6.461            0.491         0.509         0.000
+P2_transferida    7.058            0.000         0.439         1.000
+P2_reajustada     5.843            0.000         0.456         1.000
+P3_transferida    1.688            0.000         0.035         1.000
+P3_reajustada     1.688            0.000         0.035         1.000
+P4_transferida    2.542            0.544         0.000         1.000
+P4_reajustada     2.443            0.544         0.000         1.000
+P5_transferida    2.178            0.123         0.088         0.875
+P5_reajustada     2.032            0.000         0.088         1.000
+
+Bootstrap por pozos: J de cada variante / J de la mejor referencia reajustada - 1:
+ kappa  pi0         variante  mediana  ic95_inf  ic95_sup  validas
+    10  0.2   P6_transferida    0.195     0.000     0.439     1000
+    10  0.2   P6_solo_escala    0.195     0.000     0.439     1000
+    10  0.2 P6_solo_umbrales    0.195     0.000     0.439     1000
+    10  0.2      P6_conjunta    0.195     0.000     0.439     1000
+    10  0.2   P7_transferida    0.187    -0.072     0.430     1000
+    10  0.2   P7_solo_escala    0.187    -0.072     0.430     1000
+    10  0.2 P7_solo_umbrales    0.237     0.029     0.480     1000
+    10  0.2      P7_conjunta    0.237     0.029     0.480     1000
+    10  0.1   P6_transferida    0.197     0.048     0.506     1000
+    10  0.1   P6_solo_escala    0.181     0.045     0.475     1000
+    10  0.1 P6_solo_umbrales    0.006    -0.321     0.350     1000
+    10  0.1      P6_conjunta    0.048    -0.083     0.254     1000
+    10  0.1   P7_transferida    0.286     0.124     0.464     1000
+    10  0.1   P7_solo_escala    0.231     0.100     0.421     1000
+    10  0.1 P7_solo_umbrales    0.092    -0.068     0.272     1000
+    10  0.1      P7_conjunta    0.299     0.022     0.627     1000
+
+Listo en 0.9 min. Archivos en /Users/esteban.tocto/Library/CloudStorage/GoogleDrive-estocan@gmail.com/Mi unidad/Capacitacion2026/industrial/03_resultados/05_revision/pt4/V4_corregida

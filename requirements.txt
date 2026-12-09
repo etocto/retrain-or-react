@@ -1,0 +1,14 @@
+# Proyecto "Retrain or react?" — dependencias (Python >= 3.10)
+numpy>=1.24
+pandas>=2.0
+pyarrow>=14          # lectura de Parquet del 3W (compresión brotli)
+matplotlib>=3.7
+tabulate>=0.9        # tablas Markdown en los reportes
+scikit-learn>=1.3    # PCA y métricas (fase de modelado)
+scipy>=1.10          # límites de control (chi2, F)
+certifi>=2024.2      # certificados SSL para descargar desde GitHub (macOS)
+h5py>=3.9            # archivos HDF5 del Tennessee Eastman extendido
+fsspec>=2024.2       # lectura remota por partes (sin descargar 24 GB)
+aiohttp>=3.9         # backend HTTP de fsspec
+requests>=2.31       # descarga completa reanudable del TEP
+joblib>=1.3          # episodios (03) y simulación en paralelo (04)

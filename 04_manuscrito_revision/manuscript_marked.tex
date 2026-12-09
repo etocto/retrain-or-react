@@ -1,0 +1,610 @@
+%% Version with changes marked (blue: added or modified text, tables and figures; red struck-out: deleted text)
+%% JPROCONT-D-26-01014 -- single file: all tables inline; figures in figuras/; references in referencias.bib
+%% Compile with pdfLaTeX + BibTeX
+\documentclass[a4paper,fleqn]{cas-dc}
+\newif\ifmarcas
+\marcastrue
+%% ==========================================================================
+%%  Preámbulo común de la versión revisada (limpia y con cambios marcados).
+%%  manuscript_revised.tex  -> \marcasfalse (versión limpia)
+%%  manuscript_marked.tex   -> \marcastrue  (cambios en azul; texto eliminado en rojo tachado)
+%%  Compilar en Overleaf con pdfLaTeX + BibTeX.
+%% ==========================================================================
+%% \documentclass is declared in the main file (manuscript_marked.tex / manuscript_revised.tex)
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{xcolor}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\N}{\mathcal{N}}
+\newtheorem{proposition}{Proposition}
+\newdefinition{rmk}{Remark}
+\newproof{pf}{Proof}
+
+%% --- Marcas de revisión ------------------------------------------------------
+%% \ins{...}  texto nuevo o modificado
+%% \del{...}  texto eliminado (no debe contener saltos de párrafo)
+%% \revfloat  al inicio de una tabla o figura nueva o modificada
+\definecolor{revazul}{RGB}{0,70,190}
+\definecolor{revrojo}{RGB}{190,0,0}
+\newcommand{\textrevfallback}[1]{[#1]}
+\ifmarcas
+  \IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}\let\tachar\sout}{\let\tachar\textrevfallback}
+  \newcommand{\ins}[1]{{\color{revazul}#1}}
+  \newcommand{\delcref}[1]{\mbox{\crefORIG{#1}}}
+  \newcommand{\del}[1]{\relax\ifmmode{\color{revrojo}\text{\tachar{$#1$}}}\else{\color{revrojo}\let\crefORIG\cref\let\cref\delcref\tachar{#1}}\fi}
+  \newcommand{\revfloat}{\color{revazul}}
+\else
+  \newcommand{\ins}[1]{#1}
+  \newcommand{\del}[1]{}
+  \newcommand{\revfloat}{}
+\fi
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Retrain or react? A Bayes-risk decision layer for process monitoring}
+\shortauthors{E. Tocto Cano et al.}
+
+\title [mode = title]{Retrain or react? A Bayes-risk decision layer for the retraining dilemma in data-driven process monitoring}
+
+\author[1]{Esteban Tocto Cano}[orcid=0000-0003-4729-4192]
+\cormark[1]
+\ead{estocan@upeu.edu.pe}
+\credit{Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Project administration, Writing -- original draft, Writing -- review \& editing}
+
+\author[1]{Angel Rosendo Condori-Coaquira}[orcid=0000-0003-4681-4272]
+\ead{angelrc2@upeu.edu.pe}
+\credit{Validation, Formal analysis, Writing -- review \& editing}
+
+\author[2]{Carlos Mediver Coaquira Tuco}[orcid=0000-0002-0845-0415]
+\ead{cmcoaquira@upeu.edu.pe}
+\credit{Investigation, Resources, Writing -- review \& editing}
+
+\author[3]{Javier Linkolk L\'{o}pez-Gonzales}[orcid=0000-0003-0847-0552]
+\ead{javierlinkolk@gmail.com}
+\credit{Methodology, Supervision, Writing -- review \& editing}
+
+\affiliation[1]{organization={Escuela Profesional de Ingenier\'{i}a de Sistemas, Universidad Peruana Uni\'{o}n},
+            city={Juliaca},
+            country={Peru}}
+
+\affiliation[2]{organization={Escuela Profesional de Ciencias Humanas y Educaci\'{o}n, Universidad Peruana Uni\'{o}n},
+            city={Juliaca},
+            country={Peru}}
+
+\affiliation[3]{organization={Escuela de Posgrado, Universidad Peruana Uni\'{o}n},
+            city={Lima},
+            country={Peru}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+After a data-driven process monitor raises an alarm, the plant must decide whether to act on the process or on the model. Adapting the model to a fault masks it; refusing to adapt after a legitimate change produces persistent alarms and needless interventions. \del{No existing method makes this retraining decision with explicit costs.}\ins{Drift-aware learning adapts to every detected change, and sequential change diagnosis does not price post-alarm actions.} We propose a decision layer \ins{for}\del{that sits on top of} a monitor with a scalar statistic. A Bayes-risk analysis reduces \ins{the dilemma's economics}\del{the economics of the dilemma} to one threshold, $p^\ast=1/(1+\kappa)$, with $\kappa$ the \ins{relative }net cost of masking\del{ relative to a needless intervention}; common adaptation rules are fixed special cases. The posterior probability of a fault is computed in closed form from the post-alarm trajectory of the statistic\del{, modelling faults with greater residual variability than planned changes,} and \del{is }fused with contribution-based evidence. A sequential policy acts at the alarm when the \ins{evidence already decides}\del{prior decides} and waits \del{for evidence }otherwise\ins{; its thresholds are tuned or derived by backward induction}. On 398 held-out \del{extended }Tennessee Eastman episodes, benchmarks reached worst-case regrets of \ins{32}\del{29}--387\% over 35 cost scenarios\ins{, whereas}\del{. The} \del{fused policy (BRP-TS)}\ins{the fused policy} stayed within \ins{12}\del{9}\% of the best policy\del{ in every scenario (mean 0.8\%)}\ins{, also on a common monitor,} and \ins{cut}\del{reduced} cost by \ins{16--21}\del{14--18}\% where the prior lies just above the threshold. \ins{A simulated reactor and a kernel PCA monitor delimit the method: where faults and legitimate changes left equally variable residuals (reactor AUC 0.38--0.72), the calibrated layer fell back on a fixed action or on contribution evidence.} On \del{real }offshore wells\del{,} the temporal evidence discriminated \del{faults from legitimate changes }without retuning (AUC 0.89; \del{95\% well-level bootstrap interval}\ins{well-bootstrap interval} \ins{0.77--0.97}\del{0.77--0.96})\ins{, but the thresholds had to be re-tuned on labelled wells.}\del{. Transferring the policy, however, requires joint recalibration of the post-alarm noise scale and the decision thresholds.}
+\end{abstract}
+
+\begin{highlights}
+\item Retraining after an alarm is cast as a Bayes-risk decision with a single threshold
+\item \ins{Sequential thresholds can be derived from the costs by backward induction}\del{Faults and planned changes differ in the irregularity of the post-alarm statistic}
+\item \ins{On a common monitor the fused layer stays within 12\% of the best rule}\del{A sequential policy waits for evidence only when the prior leaves the decision open}
+\item \ins{A reactor benchmark and kernel PCA show when post-alarm evidence is informative}\del{Benchmarks reach 29--387\% worst-case regret; the fused policy stays within 9\%}
+\item Real wells: evidence transfers; \ins{decision thresholds must be re-tuned}\del{noise scale and thresholds need joint recalibration}
+\end{highlights}
+
+\begin{keywords}
+Process monitoring \sep Adaptive PCA \sep Fault detection \sep Model retraining \sep Bayesian decision theory \sep \ins{Sequential decision \sep} Tennessee Eastman process
+\end{keywords}
+
+\maketitle
+
+%% ==========================================================================
+\section{Introduction}\label{sec:intro}
+
+Data-driven monitoring models learn normal operation from historical records and signal departures from it; principal component analysis (PCA) with the squared prediction error (SPE) is among the most widely used \del{\cite{qin2012survey}}\ins{\cite{qin2012survey,qin2003spm}}. Training records, however, cover a limited set of operating conditions. \ins{Empirical correlation models are valid only within the operating conditions they were built on, and should be estimated again when those conditions change \cite[pp.~2--3]{yoon2001thesis}.} \ins{Process data are rarely stationary: normal process changes and drifts are reflected in the monitored variables, which led to recursive and multiscale schemes that adapt the model to non-stationarity \cite[p.~481]{qin2003spm}.} When a process moves to a new but normal state, a model trained elsewhere can produce false positives and false negatives \cite{vulgarin2025contexts}. Processes with frequent mode transitions show high false-alarm rates and model drift for the same reason \cite{cao2026multimode}\ins{, and distinguishing fault effects from mode changes is the central requirement of multimode monitoring \cite{quinones2019multimode}}. Adaptive models, which update their parameters as new data arrive, are the usual remedy \cite{li2000recursive,wang2005mwpca}.
+
+Adaptation creates a second risk: the model can absorb a developing fault. Recursive PCA updates the model as data arrive and terminates the update when an alarm occurs, so that abnormal data do not enter the model \cite[p.~482]{li2000recursive}. Wang et al.\ \cite{wang2005mwpca} showed that this safeguard has limits. With moving-window PCA, the model adapted to a slowly developing drift, which remained undetected because too few limit violations arose to stop the update. Monitoring with a model identified $N$ steps earlier improved the detection of such drifts. Adaptive schemes have since been extended to nonlinear, dynamic and interval data \cite{zhang2012rkpca,li2023keca,chakour2021cipca} and to nonstationary processes, whose behaviour can mask fault signals \cite{li2023stftsfa}. \ins{In multimode monitoring, the fault-masking problem is widely recognised in recursive and moving-window strategies, and is hardest when faults develop as slow drifts \cite{quinones2019multimode}.} Masking can also originate in control loops that compensate actuator faults \cite{park2026koopman}, and in practice it appears as the problem of selecting fault-free data from contaminated records \cite{sun2023selection}. In machine-learning terms, selecting which data a model should learn from is a response to concept drift.
+
+Drift-aware learning treats a detected change as a reason to adapt. \ins{In that literature an alarm is the signal for the learner to adapt to a new concept, and the open questions concern when, how and where the drift occurs, not whether adaptation is warranted \cite{lu2019concept}; most methods also assume that true labels become available after prediction, and few address unsupervised settings \cite{lu2019concept}. Changes visible only in the input distribution, the situation of a process monitor, are typically outside their scope \cite{gama2014survey}.} Drift detectors such as ADWIN \cite{bifet2007adwin} or the drift detection method of statistical process control trigger retraining \cite{zink2026continual}, and one-class detectors in manufacturing are extended to follow process changes \cite{lang2022kde}. In process monitoring, however, the same change may be a fault, and the records that could disambiguate it are uncertain because operator interventions alter data and labels \cite{askarian2016operator}. \ins{Qin \cite[p.~482]{qin2003spm} noted that an alarm raised when a previously inactive factor becomes active ``indicates a new active mode rather than an actual fault'', in which case the model can be updated; and that it is sometimes difficult to distinguish normal slow drifts from incipient degradation \cite[p.~499]{qin2003spm}. Multimode reviews identify differentiating a new mode from a new faulty mode as a main open challenge, the two being indistinguishable without prior data on their patterns \cite{quinones2019multimode}. In soft sensing, Kadlec \cite[p.~13]{kadlec2009thesis} separated process drifts, whose source should be removed, from sensor drifts, which call for recalibration or model adaptation without corrective action on the process, and noted that distinguishing the two is challenging and requires expert knowledge.} Anzai and Pinto \cite{anzai2026nnv} named this the \emph{retraining dilemma} and proposed a diagnostic signature, the dispersion of variable contributions at the alarm; they left as future work an operational guideline with thresholds that balance false alarms and masking. Such a guideline requires what a signature cannot supply: the cost of each wrong decision. Retraining on a fault hides it, and intervening after a legitimate change stops a process that works correctly. Because the relative weight of these errors differs from plant to plant, the dilemma is economic before it is diagnostic\del{, and no existing method treats it as such}.
+
+\ins{Two established bodies of theory address parts of this problem, but neither resolves it. Sequential change detection and isolation decides, once a change is detected, which of a set of possible changes occurred \cite{basseville1993detection,lai2000sequential}. Its optimal rules minimise the detection--isolation delay subject to constraints on false alarms and false isolations, and they require a parametric model of each post-change distribution \cite{lai2000sequential}. Moreover, the sequential theory of diagnosis is incomplete: allowing an additional delay after detection to improve the diagnosis leads to a criterion for which optimal decision rules are difficult to derive analytically \cite[p.~245]{basseville1993detection}. The economic design of control charts, in turn, prices false alarms, searches and out-of-control operation \cite{duncan1956economic,lorenzen1986economic}, but it optimises the sample size, sampling interval and control limits of the chart, not the action taken after an alarm; optimal decision rules under such economic criteria seldom have closed forms \cite[p.~417]{basseville1993detection}. Alarm management, finally, recognises the trade-off between false and missed alarms and balances them through loss functions \cite[p.~1056]{wang2016alarm}; alarms raised by normal, operator-requested changes are removed by state-based alarming, which incorporates the states of related variables into the alarm design and therefore presumes that those states are known \cite[p.~1050]{wang2016alarm}. Three gaps follow. (G1) No method selects between acting on the process and acting on the model with explicit, asymmetric costs. (G2) The evidence that accumulates after the alarm, which can separate a fault from a legitimate change when the latter is a heterogeneous class without a parametric model, has not been exploited for this decision. (G3) Whether and how long to wait for that evidence has no practical solution, and it is unknown when such a layer transfers across processes and monitors.}
+
+This paper addresses three questions. \textbf{RQ1}: how often do current adaptation rules mask faults or intervene after legitimate changes? \textbf{RQ2}: does a policy based on the posterior probability of a fault and explicit, asymmetric costs reduce the cost of the decision, and under which economic conditions? \textbf{RQ3}: does such a policy, calibrated on a simulator, transfer to \ins{other processes and monitors, and under which conditions does its evidence remain informative}\del{a real process}? The contribution is a \emph{decision layer} that determines the action after a monitor raises an alarm. Specifically, we propose (i) a Bayes-risk formulation that reduces the dilemma to one threshold, of which existing adaptation rules are special cases \ins{(addressing G1)}; (ii) a closed-form temporal evidence model in which faults and legitimate changes differ in shape and residual variability, which complements the contribution signature of \cite{anzai2026nnv} \ins{and whose assumptions are stated and tested (G2)}; (iii) a sequential policy that waits for evidence only when the prior does not decide\ins{, with thresholds either selected on training costs or derived from the costs by backward induction (G3)}; and (iv) a dimensionless calibration\ins{, a calibration hierarchy for new processes and an analysis of the conditions under which the evidence transfers (G3)}\del{ with a label-free rescaling for new processes}. The layer is evaluated on 1263 extended Tennessee Eastman episodes, 398 of them held out for testing, over a map of cost ratios and fault base rates\ins{; on a continuous stirred-tank reactor with known ground truth; with linear and kernel PCA monitors; and}\del{, and} on real offshore wells without retuning.
+
+%% ==========================================================================
+\section{Problem formulation}\label{sec:formulation}
+
+\paragraph{Monitor and alarm episode.}
+\ins{Let $\bm X\in\mathbb{R}^{N\times m}$ contain $N$ samples of $m$ variables recorded during normal operation and scaled to zero mean and unit variance. PCA decomposes the correlation structure into a principal subspace spanned by the loadings $\bm P\in\mathbb{R}^{m\times a}$, the eigenvectors of the sample covariance with the $a$ largest eigenvalues, and a residual subspace \cite{qin2003spm}. A new sample is projected onto both, $\hat{\bm x}=\bm P\bm P^\top\bm x$ and $\tilde{\bm x}=(\bm I-\bm P\bm P^\top)\bm x$; the SPE (or $Q$ statistic) measures the residual part and Hotelling's $T^2$ the variation within the principal subspace \cite{qin2003spm}; the SPE therefore responds to changes in the correlation between variables and $T^2$ to shifts of the centre of the operating region \cite[p.~15]{banko2011dpca}. Because the principal subspace absorbs the large, often non-stationary variability of process data, the SPE is usually the more reliable detection index \cite[p.~485]{qin2003spm}.} Let $\bm{x}_t\in\mathbb{R}^m$ be the standardised measurements at time $t$ and $\mathrm{SPE}_t=\lVert(\bm I-\bm P\bm P^\top)\bm x_t\rVert^2$ the statistic of a PCA model \del{with loadings $\bm P\in\mathbb{R}^{m\times a}$ }fitted on normal data, with $a$ retaining 90\% of the variance \cite{qin2012survey}\ins{. No method for selecting $a$ dominates \cite{lee2004kpca}; the cumulative-variance rule was kept for simplicity and its effect is examined in \cref{sec:res-assumptions} (85\% and 95\%)}. The layer is designed for any scalar statistic (e.g.\ $T^2$\ins{, the SPE of a kernel PCA model} or a residual generator); it is evaluated here with the SPE \ins{of linear and kernel PCA}. The usual $g\chi^2_h$ limit \cite{box1954quadratic,nomikos1995batch} assumes independent, out-of-sample residuals\ins{ and is derived under multivariate normality \cite[p.~483]{qin2003spm}}; with autocorrelated data and in-sample fitting it is too tight (on average 7.4\% of the normal Tennessee Eastman samples monitored after the training window exceeded a nominal 1\% limit; interquartile range across episodes 5.0--8.8\%). We therefore set $\lambda$ as the 0.99 quantile of the out-of-sample SPE obtained by blocked five-fold cross-validation within the training window; for models that are updated over time, the ratio between this limit and the $g\chi^2_h$ limit is kept. An alarm episode starts at $\tau$ when $\mathrm{SPE}_t>\lambda$ for $r=3$ consecutive samples, and the model is then frozen. Its cause is either a fault $\F$, which requires action on the process, or a legitimate change $\D$ (new regime, set-point change, slow normal evolution), which requires action on the model. The layer chooses to intervene ($\mathsf I$: declare a fault, keep the model frozen), to retrain ($\mathsf R$: accept the new regime) or to wait ($\mathsf W$).
+
+\paragraph{Loss and one-shot rule.}
+Let $C_I$ be the cost of a justified intervention, $C_{FA}$ that of an unjustified one, $C_R$ the cost of retraining and revalidating the model, and $C_M$ the cost of masking a fault, $C_M=c_F\,\mathbb E[T_M]$, where $c_F$ is the cost rate of an undetected fault and $T_M$ the time until it is found by other means. The losses are $L(\mathsf I\mid\F)=C_I$, $L(\mathsf R\mid\F)=C_M$, $L(\mathsf I\mid\D)=C_{FA}+C_R$ (the model must still be retrained) and $L(\mathsf R\mid\D)=C_R$.
+
+\begin{proposition}\label{prop:oneshot}
+Let $p=\Pr(\F\mid\text{evidence})$ and $\kappa\coloneqq(C_M-C_I)/C_{FA}$. If $C_M>C_I$, intervening minimises the expected loss if and only if
+\begin{equation}
+  p>p^\ast=\frac{C_{FA}}{C_{FA}+C_M-C_I}=\frac{1}{1+\kappa}.
+  \label{eq:pstar}
+\end{equation}
+\ins{At $p=p^\ast$ both actions have the same expected loss; throughout the paper the tie is resolved in favour of $\mathsf R$, so that $\mathsf I$ always requires the strict inequality.}
+\end{proposition}
+\begin{pf}
+$\mathbb E[L(\mathsf I)]-\mathbb E[L(\mathsf R)]=p(C_I-C_M)+(1-p)C_{FA}<0$ if and only if $p>C_{FA}/(C_{FA}+C_M-C_I)$.
+\end{pf}
+
+\begin{rmk}\label{rem:special}
+$C_R$ cancels because it is incurred under $\D$ whatever the action. Existing rules are special cases with a fixed threshold: always adapting corresponds to $p^\ast=1$, and freezing on every alarm \cite{li2000recursive} to $p^\ast=0$. We call such rules, whose implicit threshold does not depend on the evidence, \emph{fixed rules}. \del{Before any evidence, $p$ equals the base rate $\pi_0$ of faults among alarm episodes, so \cref{prop:oneshot} predicts that a fixed rule is adequate when $\pi_0$ is far from $p^\ast$ and that evidence is most valuable when $\pi_0\approx p^\ast$.}\ins{Let $\pi_0$ be the base rate of faults among change episodes, that is, among all onsets of a fault or a legitimate change, whether or not they raise an alarm; this is the population over which the plant's cost is averaged (\cref{eq:J}). The layer, however, acts only on episodes that raised an alarm. Because faults and legitimate changes are detected at different rates, $d_\F$ and $d_\D$, the base rate among alarmed episodes, which is the prior of the layer, is
+\begin{equation}
+  \pi_0^{A}=\frac{\pi_0\,d_\F}{\pi_0\,d_\F+(1-\pi_0)\,d_\D},
+  \label{eq:prioralarm}
+\end{equation}
+with $d_\F$ and $d_\D$ estimated on the training partition (0.938 and 0.770 in the Tennessee Eastman data, so that $\pi_0=0.2$ gives $\pi_0^{A}=0.234$). \Cref{prop:oneshot} therefore predicts that a fixed rule is adequate when $\pi_0^{A}$ is far from $p^\ast$ and that evidence is most valuable when $\pi_0^{A}\approx p^\ast$.}
+\end{rmk}
+
+%% ==========================================================================
+\section{Evidence after the alarm}\label{sec:evidence}
+
+\paragraph{Temporal evidence.}
+The model assumes that a legitimate change, executed by the control system, moves the monitoring statistic to a new level along a smooth step or ramp. The temporal model represents progressive faults as growing trajectories with greater residual variability than legitimate operating changes. Under these assumptions, the two causes differ in shape (plateau versus growth) and in residual variability, hereafter the irregularity signature. The second signature is needed because a planned ramp longer than the diagnosis horizon grows throughout it and cannot be distinguished from a progressive fault by shape alone.
+
+Let $y_t=\log\mathrm{SPE}_t$. The plant fixes a maximum diagnosis horizon \ins{$T_{\mathrm d}$}\del{$H$}, the time an alarm may remain under diagnosis (here 10\,h for the Tennessee Eastman process\ins{, 200\,min for the reactor} and 4\,h for the wells), divided into $n_{\max}=20$ blocks of \ins{$L=\lceil T_{\mathrm d}/n_{\max}\rceil$}\del{$L=\lceil H/n_{\max}\rceil$} samples. The block means $\bar y_j$ after $\tau$ are standardised as $z_j=(\bar y_j-\mu_{\text{ref}})/s_{\text{ref}}$ with the mean and standard deviation of block means of the out-of-sample reference SPE. After $n$ blocks, $\bm z_n$ is modelled as
+\begin{align}
+  \F:\ & z_j=\alpha+\beta j+e_j, \label{eq:modF}\\
+  \D:\ & z_j=\alpha+\gamma\,(1-\ins{\phi^{\,j}})+e_j,\qquad\ins{\phi=e^{-1/T_b},} \label{eq:modD}
+\end{align}
+with $\bm e\sim\N(\bm 0,\sigma^2_H\bm R)$, $R_{ij}=\rho^{|i-j|}$ and $H\in\{\F,\D\}$\ins{ the hypothesis}. The hypothesis-specific variance $\sigma^2_\F\neq\sigma^2_\D$ encodes the irregularity signature; the AR(1) correlation $\rho$ accounts for dependence left between block means and is estimated on normal data only. With Gaussian priors $\bm\theta_H\sim\N(\bm m_H,\bm V_H)$ on $(\alpha,\beta)$ and $(\alpha,\gamma)$, the marginal likelihood is closed-form \cite{bishop2006pattern},
+\begin{equation}
+  p(\bm z_n\mid H)=\N\bigl(\bm z_n;\,\bm X_H\bm m_H,\;\sigma^2_H\bm R+\bm X_H\bm V_H\bm X_H^\top\bigr),
+  \label{eq:marglik}
+\end{equation}
+with design rows $(1,j)$ and $(1,1-\ins{\phi^{\,j}})$\del{$(1,1-e^{-j/T_b})$}. \del{The intercept receives a diffuse prior centred at $z_1$, and $T_b$ a uniform prior on a grid, so that $p(\bm z_n\mid\D)$ is a mixture over the grid. The posterior log-odds are $\logit p_n=\logit\pi_0+\log\mathrm{BF}_n$ \cite{kass1995bayes}, with $\mathrm{BF}_n=p(\bm z_n\mid\F)/p(\bm z_n\mid\D)$ and $\mathrm{BF}_0=1$.}\ins{The intercept $\alpha$ is the level of the statistic at the alarm, which is not informative about the cause. Rather than centring its prior on the data, which would use $z_1$ twice, the intercept receives a diffuse prior centred at zero (variance $10^4$) and the evidence is computed conditionally on the first block,
+\begin{equation}
+  \mathrm{BF}_n=\frac{p(\bm z_{2:n}\mid z_1,\F)}{p(\bm z_{2:n}\mid z_1,\D)}=\frac{p(\bm z_{n}\mid\F)\,p(z_1\mid\D)}{p(\bm z_{n}\mid\D)\,p(z_1\mid\F)},
+  \label{eq:bfcond}
+\end{equation}
+with $\mathrm{BF}_0=\mathrm{BF}_1=1$,
+so that $z_1$ enters only as the conditioning level. $T_b$ receives a uniform prior on a grid, so that $p(\bm z_n\mid\D)$ is a mixture over the grid. The posterior log-odds are $\logit p_n=\logit\pi_0^{A}+\log\mathrm{BF}_n$ \cite{kass1995bayes}. Relative to centring the prior at $z_1$, the conditional form changed the AUC of the temporal evidence by at most 0.003 and no decision at the base cell.}
+
+\ins{\paragraph{Assumptions and their scope.} The model rests on three assumptions: (A1) legitimate changes saturate within the horizon, or grow more regularly than faults; (A2) after the alarm, faults produce more irregular trajectories of the statistic than legitimate changes; (A3) residuals are Gaussian with AR(1) dependence. A1 fails for ramps longer than the horizon, which is why A2 is needed; A2 is a property of the process and the monitor, not a law, and \cref{sec:res-transfer} shows a process in which it does not hold; A3 is an approximation whose violations are quantified in \cref{sec:res-assumptions}. When the data contradict A1--A2, the evidence becomes uninformative rather than misleading only if the decision thresholds are calibrated, because a calibrated layer then reverts to the best fixed action (\cref{sec:res-transfer}).}
+
+\paragraph{Spatial evidence.}
+Let $S\in[0,1]$ be the normalised dispersion of nearest-normal-value (NNV) contributions at the alarm, $S=(\lVert\bm c\rVert_1/\lVert\bm c\rVert_2-1)/(\sqrt m-1)$, averaged over the $r$ triggering samples \cite{anzai2026nnv}; contributions are computed with the NNV module of the open-source BibMon library, included unmodified at a fixed commit \cite{bibmon2026}. With kernel density estimates $f_\F$, $f_\D$ fitted on training episodes and approximate conditional independence of $S$ and the trajectory,
+\begin{equation}
+  \logit p_n=\logit\ins{\pi_0^{A}}\del{\pi_0}+\log\mathrm{BF}_n+\omega\,\ell_S,\qquad \ell_S=\log\frac{f_\F(S)}{f_\D(S)},
+  \label{eq:fusion}
+\end{equation}
+with $\ell_S$ clipped to $[-5,5]$. The temporal policy (BRP-T) uses $\omega=0$ and the fused policy (BRP-TS) $\omega=1$. \ins{Contribution-based evidence is subject to smearing, whereby the contribution of one variable propagates to others in the projection, and it depends on scaling \cite[p.~488]{qin2003spm}; tight feedback control can also redistribute contributions through the loops \cite[p.~500]{qin2003spm}. $S$ is not defined for kernel PCA, which has no reconstruction in the input space.}
+
+%% ==========================================================================
+\section{Sequential decision layer}\label{sec:policy}
+
+Waiting has a cost: a fault that is signalled but not yet declared keeps causing damage, and an unresolved alarm after a legitimate change costs $c_D$ per block. For simple hypotheses and independent observations the Bayes-optimal sequential test stops when the posterior leaves an interval \cite{wald1948optimum,degroot1970optimal}. Our hypotheses are composite and the observations dependent, so we do not claim optimality; we adopt the two-threshold structure as the policy class \del{and select its thresholds empirically:}\ins{with $d_L,d_U\ge0$:}
+\begin{equation}
+  a_n=\begin{cases}
+  \mathsf I & \logit p_n\ins{>}\del{\ge}\logit p^\ast+d_U,\\
+  \mathsf R & \logit p_n\le\logit p^\ast-d_L,\\
+  \mathsf W & \text{otherwise},\end{cases}
+  \label{eq:policy}
+\end{equation}
+for $n=0,\dots,n_{\max}$, with a forced decision by \cref{eq:pstar} at $n_{\max}$. \ins{The strict inequality for $\mathsf I$ makes the two stopping regions disjoint also when $d_L=d_U=0$, and is the convention of \cref{prop:oneshot}.} Because the rule is evaluated from $n=0$, the policy acts at the alarm whenever the prior (and $S$) already places $p_0$ outside the waiting interval, and reduces to \cref{prop:oneshot}.
+
+\ins{\paragraph{Thresholds.} Two ways of choosing $(d_L,d_U)$ are compared. \emph{Grid}: the pair in $\{0,0.5,1,2,3,4,6,\infty\}^2$ that minimises the mean training cost separately for each $(\kappa,\pi_0)$. \emph{Derived}: time-varying thresholds $d_L(n)$, $d_U(n)$ obtained by backward induction \cite{degroot1970optimal} on the posterior log-odds $l_n$,
+\begin{multline}
+  V_n(l)=\min\Bigl\{\bar L_{\mathsf I}(l),\ \bar L_{\mathsf R}(l),\\
+  \bar c_{\mathsf W}(l)+\mathbb E\bigl[V_{n+1}(l+a\,\Delta_{n+1})\bigm| l\bigr]\Bigr\},
+  \label{eq:bellman}
+\end{multline}
+with $V_{n_{\max}}=\min\{\bar L_{\mathsf I},\bar L_{\mathsf R}\}$,
+where $\bar L_{\mathsf I}(l)$ and $\bar L_{\mathsf R}(l)$ are the expected losses of \cref{sec:formulation} at $p=1/(1+e^{-l})$, $\bar c_{\mathsf W}(l)=p\,\eta\,c_F+(1-p)\,c_D$ is the expected cost of waiting one block, and $\Delta_{n+1}$ is the increment of $\log\mathrm{BF}$ in block $n+1$, drawn from the empirical increments of the training trajectories of each class and mixed with weights $p$ and $1-p$. The scale $a$ comes from the recalibration of \cref{sec:calibration}. The solution depends on $\kappa$ but not on $\pi_0$, which only sets the starting point $l_0$; no search over cells is needed. Treating the increments as independent across blocks given the class is an approximation, which is why both choices are evaluated.}
+
+When $\mathsf R$ is chosen, the model is refitted on data after the estimated end of the transition, $\hat\jmath_s=\min\{j:1-\hat\phi^{\,j}\ge 0.95\}$ with $\hat\phi$ the posterior mode \ins{of $\phi$ in \cref{eq:modD}}, \ins{using a 20\,h window that starts there (the Tennessee Eastman model has 33 variables, so three blocks, 30 samples, are too few to fit it). The refit can start once three post-transition blocks are available, so}\del{once three post-transition blocks are available. The refit} \ins{it} may \del{therefore }lag the decision; this lag concerns the data used for the new model, not the decision itself, and is common to every policy that retrains. Requiring the post-transition data before \emph{deciding} would have penalised only the proposed policy, because in 67\% of the Tennessee Eastman legitimate changes that raised an alarm (200 of 297) three post-transition blocks were not available within the 10\,h horizon. \Cref{alg:brp} summarises the layer.
+
+\begin{algorithm}[t]
+\caption{Bayes-risk retraining policy (BRP) for one alarm episode}\label{alg:brp}
+\KwIn{frozen monitor; $L,\mu_{\text{ref}},s_{\text{ref}},\rho$; priors and $\sigma^2_H$; \ins{$\pi_0^{A}$}\del{$\pi_0$}$,\omega,p^\ast,d_L,d_U,n_{\max}$}
+$\ell^S\leftarrow\log f_\F(S)/f_\D(S)$ if $\omega>0$, else 0\;
+\For{$n=0,1,\dots,n_{\max}$}{
+ \lIf{$n\ge\ins{2}\del{1}$}{update $z_n$ and $\log\mathrm{BF}_n$ by \ins{\cref{eq:bfcond}}\del{\cref{eq:marglik}}\ins{; $\log\mathrm{BF}_0=\log\mathrm{BF}_1=0$}}
+ $\logit p_n\leftarrow\logit\ins{\pi_0^{A}}\del{\pi_0}+\log\mathrm{BF}_n+\omega\ell^S$\;
+ \lIf{$\logit p_n\ins{>}\del{\ge}\logit p^\ast+d_U$}{\Return $\mathsf I$}
+ \lIf{$\logit p_n\le\logit p^\ast-d_L$}{\Return $\mathsf R$\ins{; schedule the refit on the 20\,h after block $\hat\jmath_s$ (available from $\hat\jmath_s+3$)}\del{ (refit on $j\ge\hat\jmath_s$)}}
+}
+\Return $\mathsf I$ if $p_{n_{\max}}>p^\ast$ else $\mathsf R$\;
+\end{algorithm}
+
+%% ==========================================================================
+\section{Calibration and portability}\label{sec:calibration}
+
+All quantities are dimensionless: $z_j$ in reference standard deviations, $\beta$ per block, $\gamma$ in standard deviations, $T_b$ and the horizon in blocks. The priors are calibrated by empirical Bayes on the training partition: the mean and variance of $\beta$ from least-squares slopes of the fault trajectories; those of $\gamma$ and the $T_b$ grid from fits of \cref{eq:modD} to the legitimate-change trajectories (grid values between the 10th and 90th percentiles of the fitted $T_b$); $\sigma^2_\F$ and $\sigma^2_\D$ as median residual variances of each model on its own class; and $\rho$ as the median lag-1 autocorrelation of block means in the normal reference windows of all Tennessee Eastman episodes, which requires no labels. \Cref{tab:params} reports the estimates with bootstrap uncertainty. The estimated residual variance ratio $\sigma^2_\F/\sigma^2_\D$ is 2.9, with a 95\% bootstrap interval of $[2.0,\,4.4]$, supporting greater residual variability in fault trajectories within the calibration data. \del{The thresholds $(d_L,d_U)\in\{0,0.5,1,2,3,4,6,\infty\}^2$ minimise the mean training cost separately for each $(\kappa,\pi_0)$.}
+
+%% ---- Table (tab_parametros) ----
+\begin{table}[t]
+\caption{Hyperparameters calibrated on the training partition (empirical Bayes), with bootstrap standard errors (SE) and 95\% percentile intervals ($B=2000$; 364 fault and 145 legitimate-change trajectories; $\rho$ over the normal reference windows of 1263 Tennessee Eastman episodes, no labels used).}\label{tab:params}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Parameter & Estimate & SE & 95\% interval \\
+\midrule
+Mean of $\beta$ (s.d./block) & 0.085 & 0.012 & [0.062, 0.109] \\
+Variance of $\beta$ & 0.054 & 0.008 & [0.040, 0.071] \\
+Mean of $\gamma$ (s.d.) & 13.02 & 0.99 & [11.04, 14.95] \\
+Variance of $\gamma$ & 143.48 & 11.23 & [121.34, 164.41] \\
+Residual variance $\sigma^2_\mathcal{F}$ & 1.07 & 0.14 & [0.78, 1.34] \\
+Residual variance $\sigma^2_\mathcal{D}$ & 0.373 & 0.046 & [0.263, 0.433] \\
+Ratio $\sigma^2_\mathcal{F}/\sigma^2_\mathcal{D}$ & 2.88 & 0.59 & [2.02, 4.37] \\
+AR(1) coefficient $\rho$ & 0.351 & 0.007 & [0.337, 0.357] \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\ins{\paragraph{Calibration of the posterior.} The posterior is a model output and need not be calibrated. We assessed it with reliability diagrams and the expected calibration error (ECE) \cite{guo2017calibration} on held-out alarms. Because a simplified model tends to make the Bayes factor too extreme, we also fitted a temperature-type recalibration \cite{guo2017calibration}, $\logit p_n=\logit\pi_0^{A}+a\log\mathrm{BF}_n+c\,\omega\,\ell_S$, by class-balanced logistic likelihood on all blocks of the training alarms, with the model parameters fixed. It gave $a=0.096$ for BRP-T and $a=0.103$, $c=0.58$ for BRP-TS: the raw Bayes factor is about ten times overconfident. The grid thresholds absorb a constant rescaling of the evidence and were kept on the raw Bayes factor; the derived thresholds of \cref{eq:bellman}, which take the posterior at face value, use the recalibrated one.}
+
+\paragraph{Label-free rescaling for a new process.}\label{sec:portability}
+The scale of post-alarm noise cannot be seen in normal operation, but it can be read from a plant's alarm history even when causes are unknown. For a target process we therefore propose three steps: (1) collect the post-alarm trajectories $z_j$ of past alarms, without labels; (2) fit both \cref{eq:modF,eq:modD} to each and keep the residual variance of the better fit; (3) multiply $\sigma^2_\F$ and $\sigma^2_\D$ by $s^2_{\text{target}}/s^2_{\text{source}}$, the ratio of the medians of these variances in the target and source processes, which preserves the learned ratio $\sigma^2_\F/\sigma^2_\D$. In the experiments the target scale is estimated on the other wells (leave-wells-out). \ins{When labelled target episodes exist, the thresholds can also be re-tuned on them; \cref{sec:res-transfer} compares rescaling the noise, re-tuning the thresholds and doing both on held-out wells.}
+
+%% ==========================================================================
+\section{Experimental design}\label{sec:design}
+
+\paragraph{Tennessee Eastman process.}
+Mode~1 of the extended dataset of Reinartz et al.\ \cite{reinartz2021extended} (process of \cite{downs1993tep}) was used: 33 variables (XMEAS 1--22, XMV 1--11), 3-min sampling, change at 30\,h, model trained on the first 20\,h and 20--30\,h monitored as normal operation. Faults: IDV1, 2, 4, 5, 7 (abrupt), 13 (progressive) and 14 (sticking valve), four intensities and 30 runs each (840 episodes). Legitimate changes: set-point changes of $\pm$5--15\% with ramp times of 0--40\,h (345) and transitions to modes 2--6 (18); 60 normal runs. Partitions avoid leakage: faults by run (1--15 training, 16--20 validation, 21--30 test), set-points by manipulated variable and transitions by destination mode. \ins{Hence the legitimate changes of the test partition were not represented in training: test set-points act on manipulated variables 5, 6, 8 and 11 and test transitions lead to modes 2 and 4, whereas training used variables 1, 2, 7, 9, 10 and 12 and modes 3 and 5.}
+
+\ins{\paragraph{Continuous stirred-tank reactor.} To test the layer on a process with different dynamics and complete ground truth, we simulated the non-isothermal reactor with feedback temperature control of Yoon and MacGregor \cite[Appendix]{yoon2001thesis}, with the equations, parameters, PI tuning ($K_C=-1.5$, $T_I=5$\,min), autoregressive input disturbances and measurement noise exactly as specified by Godoy et al.\ \cite[Eq.~33 and Table~5]{godoy2013pls}: ten measured variables sampled every minute, first-order reaction, coolant flow manipulated to hold the reactor temperature at 368.25\,K. Faults follow the literature: biases of the inlet-temperature sensor (1.2--3.6\,K) and of the controlled-temperature sensor (0.75--2.25\,K, propagated by the loop) \cite{godoy2013pls}; catalyst decay ($k_0r^t$, $r\in\{0.9995,0.999,0.998\}$/min) \cite{godoy2013pls,pilario2018cvda}; fouling of the cooling jacket (heat-transfer coefficient decaying as $e^{-\delta t}$, $\delta\in\{0.0005,0.001,0.002\}$/min) \cite{pilario2018cvda}; and drift of the temperature sensor (0.005--0.05\,K/min) \cite{pilario2018cvda,pilario2019mkcvda}. Legitimate changes were designed by us, following Yoon \cite[p.~140]{yoon2001thesis}, who treated operation at reactor-temperature set-points 1\,K below and above the base value as normal operation; they are operator-initiated changes to the set-point ($\pm0.5$ and $\pm1$\,K), production rate ($\pm15\%$ of the feed flow) and feed grade ($\pm5\%$ of the feed concentration), as steps and as 60--120\,min ramps; larger set-point changes were excluded because, with the fixed PI tuning, $-2$\,K saturated the coolant flow and $+2$\,K made the loop oscillate. The coolant flow was bounded at 0.5--60\,m$^3$/min, so that severe faults can exceed the control capacity, as in \cite{pilario2018cvda}. Each run lasts 1600\,min after a 300\,min warm-up; the model is trained on the first 500\,min and the event starts at 700\,min. Thirty runs per scenario (960 episodes) are partitioned by run as for the faults of the simulator (Supplementary S2).}
+
+\paragraph{3W offshore wells.}
+The public 3W dataset \cite{vargas2019threew,vargas2026threew} was used only for testing. Pre-processing was limited to what is needed for reproducibility: 1-Hz records were averaged to 1-min means; sensor sentinel values ($|x|>10^{10}$ or non-finite) were set to missing; variables were kept if at least 90\% present and non-constant in the training window; gaps up to 10\,min were filled forward and backward and remaining incomplete rows removed; each variable was standardised with the training mean and standard deviation. No detrending or dynamic standardisation was applied, so that all policies face the same non-stationarity. The masking arm has 57 progressive faults in 17 wells (scaling, hydrates, productivity loss) with at least 2\,h of normal prefix (70\% for training); the legitimate-change arm has 8 pairs of normal segments of the same well at least 30 days apart (3 wells), with the model trained on the first segment.
+
+\ins{\paragraph{Monitors.} Besides linear PCA, a kernel PCA monitor \cite{lee2004kpca} was used: Gaussian kernel with width $c=10m$ on standardised data, components by the average-eigenvalue rule, SPE in the feature space \cite[Eq.~20]{lee2004kpca}, and, as a variant, the exact feature-space residual $\tilde k(\bm x,\bm x)-\sum_{j\le a}t_j^2$, which also counts the part of the mapped sample outside the span of the training data. Both kernel monitors share the cross-validated limit, persistence and blocks of the PCA monitor.}
+
+\paragraph{Benchmarks, cost and metrics.}
+All policies share the monitor, limit and persistence rule (\cref{tab:policies}); tunable parameters of P1--P5 were calibrated on the same partition and objective. \ins{The moving-window model (P3) starts from the training window and, after each block, is refitted on the in-control samples identified $N$ steps earlier; while fewer than $\max(10,m+2)$ such samples exist, the previous model is kept. Because P1--P3 also change the monitor before the alarm, a second comparison removes that difference: all policies use the same static monitor and differ only in the action after the alarm, with PR (retrain on every alarm) replacing the adaptive models.} For an episode with onset $t_0$, alarm $\tau$ and decision $t_d$, the realised cost is
+\begin{equation}
+\begin{split}
+C_e={}&\bigl[C_I\mathbb 1_{\mathsf I}+C_M\mathbb 1_{\mathsf R\,\vee\,\text{no alarm}}+c_F(d^{\text{hid}}+\eta\,d^{\text{diag}})\bigr]\mathbb 1_\F\\
+&+\bigl[(C_{FA}+C_R)\mathbb 1_{\mathsf I}+C_R\mathbb 1_{\mathsf R}+c_D\,w\bigr]\mathbb 1_\D,
+\end{split}\label{eq:cost}
+\end{equation}
+where $d^{\text{hid}}$ counts blocks with the fault present but not signalled, $d^{\text{diag}}$ blocks with it signalled and under diagnosis, and $w$ blocks of unresolved alarm after a legitimate change. In units of $C_{FA}=1$: $C_I=1$, $C_R=0.2$, $C_M=1+\kappa$, $c_F=C_M/50$ per block and $c_D=0.01$. The base case $\eta=1$ is conservative (it does not favour waiting); $\eta\in\{0.5,0.25\}$ is reported as sensitivity. The mean cost for a base rate $\pi_0$ is
+\begin{equation}
+J=\pi_0\bar C_\F+(1-\pi_0)\bar C_\D,
+\label{eq:J}
+\end{equation}
+\ins{averaged over all change episodes, including faults that are never signalled (which incur $C_M$), with} \del{with} equal weight for each episode subtype. Policies are compared over $\kappa\in\{1,2,5,10,20,50,100\}$ and $\pi_0\in\{0.05,0.1,0.2,0.3,0.5\}$ through the regret $J/J_{\text{best}}-1$ in each of the 35 cells. \ins{To examine estimation errors in the economic inputs, policies were also calibrated for $(\hat\kappa,\hat\pi_0)$ with $\hat\kappa\in\{\kappa/2,\kappa,2\kappa\}$ and the odds of $\hat\pi_0$ halved, kept or doubled, and evaluated at the true $(\kappa,\pi_0)$.}
+
+\ins{\paragraph{Additional analyses.} (i) Monitoring after the decision: the frozen model and the model refitted as in \cref{sec:policy} were run on the rest of each test record. (ii) Stress tests outside the hypotheses, on the twenty normal test runs: sensor faults injected on three variables as smooth drifts or as increased noise, and a legitimate set-point change combined with a sensor drift. (iii) Residual diagnostics (normality, remaining autocorrelation after the AR(1), heteroscedasticity) and simulations of the evidence under heavier tails, AR(2) errors and heteroscedastic noise. (iv) A model-adequacy check that flags trajectories whose likelihood under both hypotheses, or whose normalised residual, lies beyond the 1st or 99th percentile of the training trajectories.}
+
+\begin{table}[t]
+\caption{Policies compared. All share the PCA monitor, control limit and persistence rule.}\label{tab:policies}
+\small
+\begin{tabular*}{\tblwidth}{@{}lp{0.78\linewidth}@{}}
+\toprule
+ID & Rule \\
+\midrule
+P0 & Static model; intervene on every alarm ($p^\ast=0$). \\
+P1 & Recursive update regardless of alarms; retrain on every alarm ($p^\ast=1$). \\
+P2 & Recursive PCA updated only below the limit; intervene on alarm \cite{li2000recursive}. \\
+P3 & Moving window with $N$-step horizon; intervene on alarm \cite{wang2005mwpca}. \\
+P4 & Retrain if ADWIN \cite{bifet2007adwin} detects a change in SPE before the alarm; else intervene. \\
+P5 & Retrain if $S$ exceeds a tuned threshold; else intervene \cite{anzai2026nnv}. \\
+\ins{PR} & \ins{Static model; retrain on every alarm (common-monitor comparison).} \\
+P6 & BRP-T, \cref{alg:brp} with $\omega=0$. \\
+P7 & BRP-TS, \cref{alg:brp} with $\omega=1$. \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+%% ==========================================================================
+\section{Results}\label{sec:results}
+
+\paragraph{Monitor and evidence.}
+With the cross-validated limit, the static monitor raised 43 false alarms in 336\,600 normal Tennessee Eastman samples ($\mathrm{ARL}_0\approx391$\,h). \Cref{tab:auc} reports how well each source of evidence separated faults from legitimate changes. For progressive faults, the temporal evidence improved with waiting (AUC 0.76, 0.92 and 0.997 after 5, 10 and 20 blocks). With a common residual variance it was no better than chance (\ins{0.44}\del{0.45} after 10 blocks), so the ablation attributes the discrimination to the hypothesis-specific variance; this is consistent with long set-point ramps being indistinguishable from progressive faults by shape. For sticking valves the temporal evidence reached 0.91--0.93 and for abrupt faults 0.63--0.75. The spatial evidence added information on abrupt faults (0.70) and valves (0.81) but not on progressive ones (0.51). \Cref{fig:traj} includes progressive faults whose posterior first falls below $p^\ast$, which illustrates how an early decision can mask a fault.
+
+%% ---- Table (tab_auc) ----
+\begin{table}[t]
+\revfloat
+\caption{Discrimination between faults and legitimate changes (AUC). Temporal evidence $\log\mathrm{BF}_n$ after $n$ blocks, the same evidence with a common residual variance after 10 blocks (ablation), and spatial evidence $S$. Out-of-sample; 3W without re-tuning (well-level bootstrap 95\% intervals: $n=5$: [0.28, 0.71], $n=10$: [0.44, 0.90], $n=20$: [0.76, 0.97]).}\label{tab:auc}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Temporal, $n=$} & Common & \\
+\cmidrule(lr){3-5}
+Data & Fault type & 5 & 10 & 20 & $n{=}10$ & $S$ \\
+\midrule
+TEP & Abrupt & 0.63 & 0.72 & 0.75 & 0.70 & 0.70 \\
+TEP & Progressive & 0.76 & 0.92 & 1.00 & 0.45 & 0.51 \\
+TEP & Sticking valve & 0.91 & 0.93 & 0.93 & 0.91 & 0.81 \\
+3W & Progressive & 0.56 & 0.72 & 0.89 & 0.18 & 0.43 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_trayectorias.pdf}
+\caption{Posterior probability of a fault from the temporal evidence alone ($\pi_0=0.2$\ins{, $\pi_0^{A}=0.234$}), for 25 progressive-fault and 25 ramped set-point episodes of the Tennessee Eastman test partition. Dashed line: $p^\ast$ for $\kappa=10$.}
+\label{fig:traj}
+\end{figure*}
+
+\paragraph{RQ1: the two errors under fixed rules.}
+Under benchmark rules, both errors of the dilemma were frequent (\cref{tab:base}; $\kappa=10$, $\pi_0=0.2$). Always adapting (P1) masked (retrained on) 83\% of the faults and drift-triggered retraining (P4) 58\%, the second-highest rate in the simulator and the highest in the wells (54\%). Updating the model only while in control (P2) raised undetected faults from 12\% to 19\% in the simulator and from 9\% to 44\% in the wells, which is consistent with slowly developing faults being partly absorbed before they crossed the limit. Conversely, the static model intervened after 81\% of the legitimate changes and the moving-window model after all of them. By contrast, the fused policy (BRP-TS) masked \ins{0.7}\del{7}\% of the faults.
+
+%% ---- Table (tab_base) ----
+\begin{table*}[t]
+\revfloat
+\caption{Behaviour of each policy at $\kappa=10$, $\pi_0=0.2$ (\%). Masking: faults retrained on; undetected: faults never signalled; false interventions: legitimate changes intervened on. In this cell the prior at the alarm lies well above $p^\ast$ ($\logit\pi_0^{A}-\logit p^\ast=1.11$), so both BRP variants act at the alarm.}\label{tab:base}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Tennessee Eastman, test} & \multicolumn{4}{c}{3W wells (transfer)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Policy & Masked & Undetected & False interv. & $J$ & Masked & Undetected & False interv. & $J$ \\
+\midrule
+P0 Static & 0.0 & 12.1 & 80.5 & 1.52 & 0.0 & 8.8 & 100.0 & 2.03 \\
+P1 Always adapt & 82.5 & 17.5 & 0.0 & 3.21 & 49.1 & 50.9 & 0.0 & 6.46 \\
+P2 Recursive (freeze) & 0.0 & 18.9 & 63.6 & 1.72 & 0.0 & 43.9 & 100.0 & 7.06 \\
+P3 MWPCA & 0.0 & 12.5 & 100.0 & 1.74 & 0.0 & 3.5 & 100.0 & 1.69 \\
+P4 ADWIN retrain & 58.2 & 2.5 & 28.0 & 1.91 & 54.4 & 0.0 & 100.0 & 2.54 \\
+P5 Contribution $S$ & 6.8 & 12.1 & 64.4 & 1.56 & 12.3 & 8.8 & 87.5 & 2.18 \\
+P6 BRP-T & 0.0 & 12.1 & 80.5 & 1.52 & 0.0 & 8.8 & 100.0 & 2.03 \\
+P7 BRP-TS & 0.7 & 12.1 & 79.7 & 1.53 & 5.3 & 8.8 & 87.5 & 2.04 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{RQ2: when the evidence pays off.}
+The best policy depended on the distance between \ins{$\pi_0^{A}$}\del{$\pi_0$} and $p^\ast$, as \cref{prop:oneshot} predicts (\cref{fig:map}). Freezing and reacting (P0) was best in all 19 cells where \ins{$\pi_0^{A}$}\del{$\pi_0$} lies well above $p^\ast$; retraining rules (P5, P4) in \ins{8}\del{6} cells, mostly where it lies below; and the BRP variants in \ins{8}\del{10} cells of the band between them. \Cref{fig:ambiguity} places every cell on the axis \ins{$\logit\pi_0^{A}-\logit p^\ast$}\del{$\logit\pi_0-\logit p^\ast$}. Where the prior decides, both BRP variants act at the alarm and match the best fixed rule or stay within \ins{4.1}\del{5}\% of it. In the three cells where the prior lies just above the threshold (\ins{$0.2<\logit\pi_0^{A}-\logit p^\ast<0.45$, $\kappa\ge5$}\del{$0<\logit\pi_0-\logit p^\ast<0.25$}), BRP-TS reduced cost by \ins{16.0--20.8}\del{14--18}\% (BRP-T by \ins{14.7--20.2}\del{16--19}\%) relative to the best benchmark of the cell. Where the prior moderately favours retraining, BRP-TS ranged from a \ins{4.1}\del{5}\% cost increase to a \ins{8.8}\del{12}\% cost reduction relative to the best benchmark, whereas BRP-T lost up to 15\% to drift-triggered retraining. The exception is the cell where the prior \ins{lies just above}\del{equals} the threshold \ins{but the cost ratio is lowest} ($\kappa=1$, $\pi_0=0.5$): there drift-triggered retraining was best and BRP-TS lost \ins{11.5}\del{9}\%, its largest loss on the map.
+
+\ins{\paragraph{Value of waiting and of the spatial evidence.} On identical alarms, the sequential policy was compared with the same evidence and thresholds forced to decide at the alarm. BRP-T decided at the alarm in 86\% of the episodes (BRP-TS 81\%); waiting reduced the cost in five cells for BRP-T (10--25\%), all with $0<\logit\pi_0^{A}-\logit p^\ast<0.45$, and in nine for BRP-TS (3--24\%), and was neutral elsewhere except for losses of at most 4.2\% of BRP-TS in six cells with low $\kappa$. The 19\% cost increase after removing $S$ in Table~S1 keeps the thresholds tuned for the fused evidence: at $\kappa=10$, $\pi_0=0.1$, re-tuning the thresholds for BRP-T recovered 14 of those 19 points, leaving BRP-T 2.1\% above BRP-TS. This is why the separately tuned BRP-T can be the best policy in some cells (one cell in \cref{fig:map}): the spatial evidence is valuable but not indispensable once the thresholds match the evidence used.}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/fig_mapa.pdf}
+\caption{Best policy in each cell (label) and regret of BRP-TS (shading), Tennessee Eastman test partition.}
+\label{fig:map}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/fig_ambiguedad.pdf}
+\caption{Cost reduction of BRP-T and BRP-TS relative to the best benchmark of each cell against the prior ambiguity\ins{ at the alarm}. Each point is one cell of \cref{fig:map}.}
+\label{fig:ambiguity}
+\end{figure}
+
+\paragraph{Robustness.}
+Because the best fixed rule changed from cell to cell, a plant that does not know $\kappa$ and $\pi_0$ precisely is exposed to large regrets if it adopts a fixed rule (\cref{tab:robustness}). The worst-case regret was 214--387\% for always adapting and for recursive and moving-window PCA (none of which was best in any cell), 257\% for the static model, 134\% for drift-triggered retraining and \ins{32}\del{29}\% for the contribution rule. BRP-TS stayed within \ins{12}\del{9}\% of the best rule in every cell (mean \ins{0.7}\del{0.8}\%). When waiting is cheaper ($\eta=0.5$ and $0.25$), the BRP variants won \ins{15}\del{15 and 14} cells instead of \ins{8}\del{10}, and the worst-case regret of BRP-TS \ins{fell to 8.7\% and 4.1\%}\del{rose to 13--15\% (mean below 2\%)}.
+
+%% ---- Table (tab_robustez) ----
+\begin{table*}[t]
+\revfloat
+\caption{Robustness over the 35 cells of the map $\kappa\times\pi_0$: maximum and mean regret relative to the best policy of each cell (\%), and cells in which each policy is best. $\eta$: cost of waiting for a signalled fault relative to an undetected one (all policies re-calibrated for each $\eta$). 3W: transfer without re-tuning; recal.: label-free rescaling of the residual variances only (\cref{sec:portability}). Each policy uses its own monitor; \cref{tab:common} isolates the decision layer.}\label{tab:robustness}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Tennessee Eastman, test} & \multicolumn{3}{c}{3W wells} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+ & \multicolumn{3}{c}{$\eta=1$ (base)} & $\eta=0.5$ & $\eta=0.25$ & & & recal. \\
+\cmidrule(lr){2-4}
+Policy & Max & Mean & Won & Max & Max & Max & Mean & Max \\
+\midrule
+P0 Static & 256.8 & 35.1 & 19 & 263.0 & 271.4 & 281.2 & 57.2 & 281.2 \\
+P1 Always adapt & 387.0 & 144.1 & 0 & 356.9 & 343.4 & 982.3 & 369.3 & 982.3 \\
+P2 Recursive (freeze) & 214.2 & 47.8 & 0 & 216.1 & 221.7 & 726.1 & 354.4 & 726.1 \\
+P3 MWPCA & 325.5 & 53.8 & 0 & 331.9 & 341.5 & 305.3 & 46.6 & 305.3 \\
+P4 ADWIN retrain & 134.4 & 45.3 & 3 & 137.1 & 139.4 & 281.0 & 93.2 & 281.0 \\
+P5 Contribution $S$ & 31.9 & 5.7 & 5 & 40.5 & 45.2 & 80.3 & 35.3 & 80.3 \\
+P6 BRP-T & 26.1 & 2.6 & 1 & 15.7 & 16.1 & 60.6 & 23.5 & 60.6 \\
+P7 BRP-TS & 11.5 & 0.7 & 7 & 8.7 & 4.1 & 60.6 & 30.9 & 62.5 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\ins{\paragraph{Decision layer on a common monitor.} In \cref{tab:robustness} the adaptive benchmarks differ from the layer both in the monitor and in the post-alarm decision. With a common static monitor (\cref{tab:common}), the ranking was unchanged: BRP-TS had a worst-case regret of 11.5\% (mean 0.7\%) against 26\% for BRP-T, 32\% for the contribution rule, 134\% for ADWIN-triggered retraining, 257\% for always intervening and 323\% for always retraining. The advantage of the layer is therefore not an artefact of the monitors. In the wells, the common-monitor comparison favoured BRP-T (23\%) over BRP-TS (46\%) and the contribution rule (37\%).}
+
+%% ---- Table (tab_comun) ----
+\begin{table*}[t]
+\revfloat
+\caption{Decision layer on a common monitor: all policies use the same static PCA monitor and differ only in the action after the alarm (regret over the 35 cells, \%). PR retrains on every alarm. 3W: transfer without re-tuning.}\label{tab:common}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{TEP test} & \multicolumn{3}{c}{3W wells} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & Max & Mean & Won & Max & Mean & Won \\
+\midrule
+P0 Static & 256.8 & 35.1 & 19 & 281.2 & 35.2 & 22 \\
+PR Retrain on alarm & 322.9 & 113.8 & 0 & 210.1 & 69.0 & 13 \\
+P4 ADWIN retrain & 134.4 & 45.3 & 3 & 281.0 & 61.3 & 0 \\
+P5 Contribution $S$ & 31.9 & 5.7 & 5 & 36.9 & 11.3 & 0 \\
+P6 BRP-T & 26.1 & 2.6 & 1 & 22.8 & 1.5 & 0 \\
+P7 BRP-TS & 11.5 & 0.7 & 7 & 46.2 & 8.6 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\ins{\paragraph{Derived thresholds.} The thresholds derived from \cref{eq:bellman} without any search were close to the grid thresholds in worst-case regret (\cref{tab:dp}): 14.4\% against 11.5\% for BRP-TS and 16.4\% against 15.0\% for BRP-T, with higher mean regret because the grid is tuned on each cell. On the wells they transferred better than the grid for BRP-T (18.9\% against 22.8\%). With the raw Bayes factor the dynamic programme was unusable (58--113\%), which confirms that the posterior must be calibrated before it is taken at face value. The derived thresholds are asymmetric (\cref{fig:dp}): at $\kappa=10$ the layer intervenes on modest evidence ($d_U\le0.95$) but retrains early only on strong evidence ($d_L=2.2$--2.8 for $n\le5$), and both thresholds close near $n=7$--8; this structure follows from the costs, not from a choice of grid.}
+
+%% ---- Table (tab_dp) ----
+\begin{table*}[t]
+\revfloat
+\caption{Thresholds selected by grid search on the training cost (one pair per cell) versus thresholds derived by backward induction (one problem per $\kappa$, no search), $\eta=1$. Worst-case / mean regret (\%). Uncalibrated: the raw Bayes factor ($a=c=1$) is used in the dynamic programme.}\label{tab:dp}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{TEP test} & \multicolumn{2}{c}{3W, common monitor} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Thresholds & Max & Mean & Max & Mean \\
+\midrule
+P6 BRP-T, grid & 15.0 & 1.7 & 22.8 & 1.5 \\
+P6 BRP-T, derived & 16.4 & 3.9 & 18.9 & 4.8 \\
+P6, derived, uncalibrated BF & 81.3 & 24.6 & 113.0 & 33.8 \\
+P7 BRP-TS, grid & 11.5 & 0.6 & 46.2 & 8.6 \\
+P7 BRP-TS, derived & 14.4 & 3.6 & 57.4 & 9.2 \\
+P7, derived, uncalibrated BF & 58.0 & 20.7 & 100.3 & 38.2 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure}[!htbp]
+\revfloat
+\centering
+\includegraphics[width=\columnwidth]{figuras/fig_umbrales_derivados.pdf}
+\caption{\ins{Thresholds derived by backward induction for $\kappa=10$, $\eta=1$, relative to $\logit p^\ast$. The layer intervenes above $d_U(n)$ and retrains below $-d_L(n)$; beyond $n=10$ few alarms remain undecided and the thresholds rest on fewer trajectories.}}
+\label{fig:dp}
+\end{figure}
+
+\paragraph{Sensitivity\ins{, misspecification} and ablation.}
+In an ambiguous cell ($\kappa=10$, $\pi_0=0.1$; \ins{Table~S1 in Supplementary S4}), halving or doubling the prior means, scaling the prior variances by 0.25 or 4, or shifting the $T_b$ grid by $\pm50\%$ changed the cost by \ins{$-0.3\%$ to $+8.0\%$ and at most 5.3\%}\del{$-6\%$ to $+9\%$ and at most 6.3\%} of the decisions. A common residual variance increased the cost by \ins{29}\del{26}\%, and removing the spatial evidence by \ins{19}\del{18}\%. \ins{When the plant mis-estimated $\kappa$ by a factor of two and the odds of $\pi_0$ by a factor of two (Table~S2, Supplementary S4), the worst-case regret over all cells and errors rose to 59\% for BRP-TS and 66\% for BRP-T, against 73\% for the contribution rule and 134--387\% for the other benchmarks; the mean regrets were 4.7\%, 6.5\% and 9.4\%. On the Tennessee Eastman data the layer remained the most robust option when its own economic inputs are uncertain; on the wells, where its thresholds do not transfer (\cref{sec:res-transfer}), the contribution rule was more robust (96\% against 136--145\%).}
+
+\ins{\paragraph{Calibration of the posterior.} At the alarm, the posterior was calibrated by construction (ECE $<0.04$; \cref{fig:calib}). After 5--20 blocks it was overconfident (ECE 0.06--0.14), and in the band around $p^\ast$ at $\kappa=10$ the observed frequency of faults exceeded the predicted probability. The recalibration of \cref{sec:calibration} reduced the ECE to 0.03--0.07 and aligned the band (predicted 0.08--0.10, observed 0.10--0.13 for BRP-TS at $\pi_0=0.1$). Because the grid thresholds already compensate for the scale, recalibration did not improve the cost on the Tennessee Eastman test set (worst-case regret of BRP-TS 14.2\% against 11.5\%); it is required, however, when thresholds are derived from the posterior (\cref{tab:dp}).}
+
+\begin{figure}[!htbp]
+\revfloat
+\centering
+\includegraphics[width=\columnwidth]{figuras/fig_calibracion.pdf}
+\caption{\ins{Reliability of the BRP-TS posterior on held-out Tennessee Eastman alarms ($\pi_0=0.2$): (a) raw Bayes factor; (b) after temperature-type recalibration. Dashed line: $p^\ast$ for $\kappa=10$.}}
+\label{fig:calib}
+\end{figure}
+
+\ins{\paragraph{Monitoring after the decision.} \Cref{fig:post} and Table~S3 (Supplementary S7) show what each decision does to subsequent monitoring. With the model frozen, every legitimate change kept the statistic above the limit for the rest of the record (100\% of samples). After refitting, set-point steps and ramps of 10--20\,h produced no further alarms, whereas 13\% of the 30\,h ramps, 44\% of the 40\,h ramps and 50\% of the mode transitions alarmed again, because the refit window still contained part of the transition. Refitting on faulty data absorbed the fault: after refitting, only 0.2--0.8\% of the post-decision samples of abrupt faults, progressive faults and sticking valves exceeded the limit, so these faults became invisible to the monitor; 35\% of the progressive faults re-alarmed after a median of 7.8\,h as they kept growing, against 4--5\% of abrupt faults and valves. Retraining on a fault is therefore masking in the literal sense, and a legitimate change is accommodated without persistent alarms when the refit window starts after the transition.}
+
+\begin{figure}[!htbp]
+\revfloat
+\centering
+\includegraphics[width=\columnwidth]{figuras/fig_post_reentreno.pdf}
+\caption{\ins{SPE relative to the limit after the decision, for a progressive fault (top) and a set-point ramp (bottom) of the Tennessee Eastman test partition: frozen model (grey) and model refitted on the window shaded in blue (dark blue).}}
+\label{fig:post}
+\end{figure}
+
+\ins{\paragraph{Robustness to the assumptions.}\label{sec:res-assumptions} \emph{Noise model.} In the test trajectories, normality of the residuals was rejected at 5\% in 22--32\% of the trajectories, autocorrelation beyond the AR(1) in 27--42\%, and an AR(2) was preferred by BIC in 48--50\%; the residual excess kurtosis was 0.2--0.4. In simulations from the calibrated model with the same sample sizes, the AUC after 10 blocks was 0.970 with Gaussian errors, 0.944 and 0.917 with $t_5$ and $t_3$ errors, 0.966 with AR(2) errors and 0.966--0.967 with increasing or decreasing variance (Supplementary S5): heavy tails degrade the evidence gradually, and the other deviations have little effect. \emph{Number of components.} With 85\% and 95\% cumulative variance, the worst-case regret of BRP-TS on the common monitor was 8.0\% and 16.6\% (11.5\% at 90\%), and the false-alarm interval was 543\,h and 136\,h; BRP-TS kept the lowest worst-case regret of all policies at the three levels (Supplementary S6). \emph{Unseen legitimate changes.} All test legitimate changes acted on variables or modes absent from training, and \cref{tab:auc,tab:base} already reflect this. \emph{Stress tests.} Sensor faults outside the hypotheses were detected in 70--100\% of the runs (Table~S4, Supplementary S7). Increased sensor noise was masked by BRP-TS in 17--19\% of the runs (contribution rule 26--28\%, ADWIN 96--97\%); smooth sensor drifts were masked in 40--41\% by BRP-TS and 30--32\% by BRP-T, against 43--46\% for the contribution rule and 99--100\% for ADWIN. A legitimate change combined with a sensor drift was retrained on as often as the change alone (41--42\% against 34\% for BRP-TS), so the layer does not systematically flag such combinations as faults. \emph{Adequacy check.} The likelihood- and residual-based checks flagged none of the stress episodes beyond their 1\% training rate: trajectories outside the hypotheses were not detectably different in these statistics, so an ``escalate'' state based on them would not help. Simultaneous faults and changes, and sensor faults, remain difficult cases for any evidence based on a single statistic.}
+
+\paragraph{RQ3: transfer\ins{ to other processes and monitors}.}\label{sec:res-transfer}
+\ins{\emph{Reactor with known ground truth.} The static PCA monitor of the reactor (median 6 components) detected 93--100\% of the faults and 75--99\% of the legitimate changes, with one false alarm every 6.5\,h (\cref{tab:cstr,fig:cstr}). The temporal evidence, however, did not separate faults from legitimate changes (AUC 0.32--0.71 after 10 blocks and 0.38--0.72 after 20), whereas the spatial evidence did (0.57--0.82). The reason is that A2 does not hold in this process: the residual variances of the two classes were almost equal ($\sigma^2_\F=0.107$, $\sigma^2_\D=0.103$), and the recalibration scale of the Bayes factor was $a=-0.02$, that is, the temporal evidence carried no information. Feedback control contributes: under feedback, sensor faults become complex faults whose effects the controller propagates to many other variables \cite[p.~17]{yoon2001thesis}, and a bias in the controlled variable settles in a new steady state with biases in the controller output and in correlated measurements but none in the controlled variable \cite[p.~18]{yoon2001thesis}, a pattern that differs from the response to a set-point change only in the controlled variable \cite[Table~2.1]{yoon2001thesis}. Consistently, the layer calibrated on the reactor reverted to a fixed action: BRP-T decided at the alarm on the prior alone, intervening or retraining according to the cell, as in \cref{prop:oneshot} (worst-case regret 20\% on the common monitor), and BRP-TS relied on $S$ (10.4\%, mean 2.0\%), as did the contribution rule (14.6\%, mean 2.0\%); with derived thresholds BRP-TS reached 10.4\% (mean 1.7\%). The thresholds transferred from the Tennessee Eastman process did not: BRP-TS then reached 53\%.}
+
+%% ---- Table (tab_cstr) ----
+\begin{table*}[t]
+\revfloat
+\caption{Continuous stirred-tank reactor (test runs 21--30). Top: detection by the static monitor and discrimination of each fault from the legitimate changes (AUC of $\log\mathrm{BF}_n$ and of $S$); F: fault, D: legitimate change. Mean time between false alarms: 6.5\,h (PCA), 18.2\,h (KPCA). Bottom: worst-case / mean regret (\%) on a common PCA monitor, with the layer calibrated on the reactor's training runs (native) or on the Tennessee Eastman process (transferred).}\label{tab:cstr}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{PCA} & \multicolumn{2}{c}{KPCA} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}
+Event & & Det.\,\% & $n{=}10$ & $n{=}20$ & $S$ & Det.\,\% & $n{=}20$ \\
+\midrule
+Bias, $T_0$ sensor & F & 93 & 0.32 & 0.43 & 0.68 & 97 & 0.53 \\
+Bias, $T$ sensor (in loop) & F & 100 & 0.47 & 0.38 & 0.82 & 100 & 0.70 \\
+Catalyst decay & F & 100 & 0.71 & 0.72 & 0.57 & 100 & 0.88 \\
+Jacket fouling & F & 100 & 0.47 & 0.65 & 0.60 & 100 & 0.80 \\
+Drift, $T$ sensor & F & 100 & 0.47 & 0.53 & 0.67 & 100 & 0.52 \\
+Set-point of $T$ & D & 99 & -- & -- & -- & 99 & -- \\
+Production rate $F_A$ & D & 95 & -- & -- & -- & 100 & -- \\
+Feed grade $C_{AA}$ & D & 75 & -- & -- & -- & 95 & -- \\
+\midrule
+Policy & \multicolumn{3}{l}{Native} & \multicolumn{4}{l}{Transferred from TEP} \\
+\midrule
+P0 Static & \multicolumn{3}{l}{276.6 / 37.4} & \multicolumn{4}{l}{275.5 / 36.4} \\
+PR Retrain on alarm & \multicolumn{3}{l}{353.5 / 113.7} & \multicolumn{4}{l}{353.5 / 112.7} \\
+P4 ADWIN retrain & \multicolumn{3}{l}{213.6 / 65.0} & \multicolumn{4}{l}{213.6 / 65.6} \\
+P5 Contribution $S$ & \multicolumn{3}{l}{14.6 / 2.0} & \multicolumn{4}{l}{12.4 / 3.5} \\
+P6 BRP-T & \multicolumn{3}{l}{20.1 / 3.9} & \multicolumn{4}{l}{56.2 / 5.8} \\
+P7 BRP-TS & \multicolumn{3}{l}{10.4 / 2.0} & \multicolumn{4}{l}{53.3 / 9.6} \\
+P7-DP BRP-TS, derived thresholds & \multicolumn{3}{l}{10.4 / 1.7} & \multicolumn{4}{l}{--} \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure}[!htbp]
+\revfloat
+\centering
+\includegraphics[width=\columnwidth]{figuras/fig_cstr_ejemplos.pdf}
+\caption{\ins{Continuous stirred-tank reactor, run 21: reactor temperature, reactant concentration and coolant flow for normal operation, two faults and two legitimate changes. Dotted: end of the training window; dashed: start of the event.}}
+\label{fig:cstr}
+\end{figure}
+
+\ins{\emph{Kernel PCA monitor.} On the Tennessee Eastman process, kernel PCA detected more abrupt faults than linear PCA (92--93\% against 83\%) but at a much higher false-alarm rate (one every 21--41\,h against 391\,h with the same limit procedure), in line with the observation that many kernel components can raise the type I error \cite[p.~228]{lee2004kpca} (\cref{tab:kpca}). It also weakened the temporal evidence (AUC after 20 blocks 0.66 and 0.63 for progressive faults, against 0.997 with PCA). With a Gaussian kernel, the similarity between a drifting sample and the training data vanishes as the fault grows, so the feature-space SPE saturates at a few times the limit while the linear SPE keeps growing (to more than 400 times the limit), and the growth that separates progressive faults from plateaus is lost; detectability is a property of the signature an event leaves on the monitoring statistic \cite[p.~19]{basseville1993detection}. Within each kernel monitor the calibrated BRP-T reverted again to the best fixed action (worst-case regret 0--1\%), which here coincided almost everywhere with always intervening.}
+
+%% ---- Table (tab_kpca) ----
+\begin{table*}[t]
+\revfloat
+\caption{Kernel PCA monitor (Tennessee Eastman, test). Top: detection of abrupt faults and of legitimate changes, mean time between false alarms (ARL$_0$, h), and AUC of $\log\mathrm{BF}_{20}$ per fault type. Bottom: worst-case regret (\%) within each monitor; $S$ is not defined for KPCA, so only BRP-T is evaluated.}\label{tab:kpca}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Monitor & Det. F & Det. D & ARL$_0$ & Abrupt & Progr. & Valve \\
+\midrule
+PCA & 83 & 81 & 391 & 0.75 & 1.00 & 0.93 \\
+KPCA, SPE of Lee et al. & 93 & 96 & 21 & 0.72 & 0.66 & 0.60 \\
+KPCA, exact SPE & 92 & 92 & 41 & 0.70 & 0.63 & 0.85 \\
+\midrule
+ & P0 & PR & P4 & P6 & & \\
+\midrule
+PCA & 256.8 & 322.9 & 134.4 & 26.1 & & \\
+KPCA, SPE of Lee et al. & 294.7 & 570.8 & 294.7 & 1.1 & & \\
+KPCA, exact SPE & 280.0 & 519.6 & 280.0 & 0.0 & & \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\ins{\emph{Offshore wells.}} The 3W test is a falsification test of limited power, not a validation: its fault arm is broad, but its legitimate-change arm is small and has no observed transitions (\cref{sec:design}). Applied without retuning, the temporal evidence still ranked faults above legitimate changes (AUC 0.56, 0.72 and 0.89 after 5, 10 and 20 blocks; after 20 blocks, 47 faults in 14 wells against 8 legitimate changes in 3 wells). Resampling wells rather than episodes, the 95\% interval excluded 0.5 only after 20 blocks (\ins{$[0.77,0.97]$; $[0.44,0.90]$}\del{$[0.77,0.96]$; $[0.43,0.90]$} after 10), and with a common variance the ranking inverted (0.18 after 10 blocks).
+
+The noise scale, and with it the decision thresholds, did not transfer. In reference units, the residual variance of post-alarm trajectories was 5 to 22 times smaller in the wells than in the simulator, so thresholds learned on the simulator read smooth fault trajectories as legitimate changes. Over the map, the moving-window model was best in 25 cells and BRP-T in 10; the worst-case regret was 61\% for both BRP variants, compared with \ins{12}\del{9}\% (BRP-TS) and \ins{26}\del{29}\% (BRP-T) in the simulator, and 80--982\% for the benchmarks. \del{The label-free rescaling lowered masking where the layer waits (BRP-TS at $\kappa=10$, $\pi_0=0.1$: from 37\% to 14\%, 11\% lower cost) but did not reduce false interventions after the legitimate changes, whose trajectories are flat from the first block (from 62.5\% to 75\%). Over the map it left BRP-T essentially unchanged and worsened BRP-TS (worst-case regret from 61\% to 91\%; \cref{tab:robustness}). This suggests that rescaling the noise without re-optimising the thresholds shifts the balance between the two errors, and that scale and thresholds must be recalibrated jointly.}\ins{The label-free rescaling alone left BRP-T essentially unchanged and did not help BRP-TS (worst-case regret 62.5\%; \cref{tab:robustness}). The two policies differ because BRP-T decides at the alarm in 86\% of the episodes, where the Bayes factor plays no role and rescaling changed 0.5\% of its decisions, whereas BRP-TS waits more often because $S$ places its prior near the band, so that rescaling the noise changed 4.7\% of its decisions and shortened its mean wait from 1.2 to 0.7 blocks.}
+
+\ins{To test recalibration on held-out wells, the wells were split into five folds; scale and thresholds were estimated on four and evaluated on the fifth, and all benchmarks were re-tuned in the same way (common monitor). Re-tuning the thresholds alone reduced the worst-case regret of BRP-T from 22.8\% to 3.6\% (mean 0.3\%) and of BRP-TS from 46\% to 27\%; rescaling alone did not help (17\% and 63\%); doing both gave 14\% and 18\%. The re-tuned contribution rule reached 21--36\%, depending on which variant of the layer was in the comparison. At $\kappa=10$, $\pi_0=0.1$, a well-level bootstrap gave a regret of BRP-TS relative to the best re-tuned benchmark of $+18\%$ (95\% interval $[4,41]\%$) when transferred and $+1\%$ ($[-7,21]\%$) with re-tuned thresholds. What transfers, therefore, is the structure of the layer; its thresholds must be re-tuned on labelled target episodes, and the noise rescaling, which needs no labels, is not a substitute.}
+
+%% ==========================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Answers to the research questions.}
+Under current rules both errors were frequent, and which one costs more depends on $\kappa$, so no fixed rule dominated (RQ1). The main value of the layer is robustness: no benchmark was best everywhere and each had a worst-case regret of at least \ins{32}\del{29}\%, whereas BRP-TS stayed within \ins{12}\del{9}\% of the best rule in every cell\ins{, also on a common monitor and under a two-fold misestimation of its economic inputs (59\% against at least 73\%)}; the evidence reduced cost mainly where \ins{$\pi_0^{A}$}\del{$\pi_0$} lies near $p^\ast$ (RQ2). \ins{Across processes and monitors (RQ3), the value of the temporal evidence depended on whether faults and legitimate changes leave different signatures on the monitoring statistic: it did on the Tennessee Eastman process with linear PCA, and in the wells; it did not on the reactor, where feedback control equalised the residual variability, or with a kernel monitor whose statistic saturates. In those cases the calibrated layer fell back to the best fixed action rather than degrading below it.}\del{On a real process the evidence transferred, whereas the decision policy required joint recalibration of the noise scale and the thresholds (RQ3).}
+
+\paragraph{What transfers to a new process.}
+The 3W results indicate that the structure of the evidence can transfer across processes, whereas its calibration does not. \del{The dimensionless hypotheses and the contrast in residual variability ranked real faults above legitimate changes, and the variance ratio $\sigma^2_\F/\sigma^2_\D$ learned on the simulator remained informative: without it the ranking inverted (AUC 0.18). The noise scale did not transfer, because post-alarm noise is a property of the process that normal operation does not reveal.}\ins{The reactor qualifies this conclusion: the contrast in residual variability is not universal, and whether it holds can be checked before deployment from labelled training alarms through the AUC of the evidence and the recalibration scale $a$, which was about 0.1 on the Tennessee Eastman process and indistinguishable from zero on the reactor. In line with the observation that a new mode and a new fault are indistinguishable without prior data on their patterns \cite{quinones2019multimode}, the layer needs some labelled alarms of the target process; its contribution is to turn them, together with the plant's costs, into a decision rule whose worst case is controlled.} This suggests a calibration hierarchy for deployment: (i) the reference scale, $\rho$ and the control limit from normal data; (ii) the post-alarm noise scale from the unlabelled alarm history (\cref{sec:portability}); (iii) the priors and thresholds, re-optimised jointly with that scale, from labelled episodes when they exist\ins{, together with the discrimination check above}; and (iv) $\kappa$ and $\pi_0$ from the plant's economics and maintenance records. Dimensionless design therefore appears necessary for transportability but not sufficient. \del{Given that post-alarm noise is process-specific, a similar calibration gap is likely on other processes, although the small legitimate-change arm of the 3W data limits this conclusion.}
+
+\paragraph{Relation to adaptive monitoring and diagnosis.}
+Within the Bayes-risk formulation, freezing the update on alarm \cite{li2000recursive} is optimal only when faults are frequent relative to the cost ratio, and, as Wang et al.\ \cite{wang2005mwpca} warned, it does not protect against faults that develop below the limit. Their $N$-step horizon addresses this second problem: in the wells, the moving-window policy missed the fewest progressive faults among the policies that intervene (3.5\% against 8.8\% for the static model). Neither mechanism, however, decides what to do after the alarm. The layer therefore completes adaptive monitoring rather than competing with it, and it can sit on top of either scheme. \ins{In the wells, where the moving-window model was best in 25 cells, a layer on top of that monitor is the natural next step. The same holds for multimode monitors: they remove the alarms of modes represented in their training data, but a new mode and a new faulty mode remain indistinguishable without prior data on their patterns \cite{quinones2019multimode}. Those are precisely the alarms the layer decides on, and because it needs only a scalar statistic and its post-alarm trajectory it can sit on top of a multimode monitor; here, transitions between Tennessee Eastman operating modes were among the legitimate changes, and evaluating the layer on a multimode monitor is left for future work. It also complements state-based alarming \cite{wang2016alarm}, which suppresses alarms of known, measured state changes, by deciding on the alarms whose cause is not known.}
+
+\ins{Relative to sequential change detection and isolation \cite{basseville1993detection,lai2000sequential}, the layer differs in its object and its criterion. It decides on an action, not on the identity of the change; it minimises an expected cost with asymmetric losses over a finite horizon, rather than a detection--isolation delay subject to error rates; and it treats legitimate changes as a heterogeneous class described by a saturating trend and a variance, without a parametric model of each post-change distribution. The derived thresholds of \cref{eq:bellman} give a numerical answer, under this criterion and an independence approximation, to the question of how long to wait after detection that the sequential theory leaves open \cite[p.~245]{basseville1993detection}. Relative to the economic design of control charts \cite{duncan1956economic,lorenzen1986economic}, which prices false alarms and out-of-control operation to design the chart, the layer prices the decision that follows the chart's alarm; the two are complementary.}
+
+Relative to Anzai and Pinto \cite{anzai2026nnv}, the present work differs in four respects: it turns a diagnostic signature into a decision whose retraining threshold follows from costs; it adds evidence gathered after the alarm; it waits only when the prior leaves the decision open; and it evaluates alarm by alarm over a map of economic conditions rather than on contribution profiles averaged over operating modes. The two approaches are complementary: their index is an input of BRP-TS, and removing it raised the cost by \ins{19}\del{18}\%\ins{ at fixed thresholds}. At the level of individual alarms, the index separated sticking valves (AUC 0.81) and abrupt faults (0.70) from legitimate changes but not the progressive fault IDV13 (0.51), which they did not evaluate; this agrees with their caveat that faults may produce distributed contributions through control-loop interactions, and the temporal evidence covers this case. \ins{On the reactor the roles reversed, and the index carried the discrimination. The layer thus supplies the operational guideline they left as future work, and uses whichever evidence discriminates on the plant at hand.}\del{The layer thus supplies the operational guideline they left as future work.} Drift-triggered retraining masked more faults than any benchmark except always adapting in the simulator, and the most in the wells. In process monitoring, a detected change is evidence, not a verdict.
+
+\ins{\paragraph{Estimating the costs.} The layer needs $\kappa$ and $\pi_0$, not the absolute costs. $\kappa=(C_M-C_I)/C_{FA}$ can be built from quantities a plant already tracks: the cost of an unjustified intervention or stop (inspection, lost production, restart), the cost rate of an undetected fault multiplied by the expected time until it is found by other means (laboratory analyses, inspections, quality complaints), and the cost of a justified intervention. $\pi_0$ can be estimated from maintenance and operation logs as the fraction of past alarm episodes that turned out to be faults, corrected for the detection rates by \cref{eq:prioralarm}. The economic design of control charts faces the same problem and shows that crude approximations of the process parameters often suffice to design a good plan when a sensitivity analysis accompanies them \cite[p.~9]{lorenzen1986economic}. The map over $\kappa$ and $\pi_0$ and the misspecification analysis play that role here: if both inputs are known within a factor of two, BRP-TS kept its worst-case regret on the Tennessee Eastman data below 59\%, and the map indicates which fixed rule is safe when they are far from the band around $p^\ast$.}
+
+\paragraph{Integration into operation.}
+In practice, the layer adds model-adequacy states to the reaction plan of an alarm-management or quality control plan, such as the Control phase of DMAIC \cite{montgomery2020sqc}. (i) An alarm under diagnosis keeps the model frozen and is flagged to the engineer; (ii) a declared fault enters the corrective-action process (e.g.\ clause 10.2 of ISO~9001 \cite{iso9001}); (iii) an accepted regime change triggers a versioned retraining and revalidation; and (iv) the forced decision at $n_{\max}$ is escalated. The plan should state $\kappa$ and the expected $\pi_0$ and compute $p^\ast$. In our experiments, a fixed rule was adequate outside the band \ins{$-1.2<\logit\pi_0^{A}-\logit p^\ast<0.5$, outside which BRP-TS and the best fixed rule differed by less than 2\%}\del{$-1.4<\logit\pi_0-\logit p^\ast<0.7$} (\cref{fig:ambiguity}); within it, or when either quantity is uncertain, the layer should be used\ins{, provided that the discrimination check on labelled training alarms is passed}.
+
+\paragraph{Limitations.}
+Several limitations qualify these results. (i) The 3W legitimate-change arm is small and lacks observed transitions; data with logged operating changes are needed for a definitive test. (ii) Empirical Bayes\ins{, the threshold re-tuning} and the kernel densities of the spatial evidence require labelled training episodes\del{, which motivates the label-free calibration proposed in \cref{sec:conclusions}}. (iii) The \ins{grid} thresholds were selected \del{by grid search }on the training cost \ins{for each cell, and the derived thresholds rely on an approximation that treats the increments of the evidence as independent across blocks; neither is}\del{and are not} claimed to be optimal. (iv) \ins{Combinations of a legitimate change and a sensor fault were retrained on about as often as the change alone (41--42\% against 34\%), so the earlier conjecture that irregularity would make the layer declare a fault was not supported; simultaneous faults remain untested.}\del{Simultaneous faults and legitimate changes were not studied; since irregularity enters through $\sigma^2_\F$, the layer would plausibly tend to declare a fault, the conservative outcome, but this remains to be tested.} (v) Normal operation in the wells is non-stationary: the static monitor raised a false alarm every 3.4\,h against 391\,h in the simulator, and a decision layer presupposes a monitor whose false-alarm rate is under control\ins{; the same applies to the kernel monitor}. (vi) Costs were varied over wide ranges rather than estimated for a plant. (vii) \del{Only linear PCA, one operating mode and seven faults were studied.}\ins{The evidence depends on the monitoring statistic and the process: it was informative with linear PCA on two of the three processes and uninformative on a feedback-controlled reactor and with a saturating kernel statistic. Only one operating mode of each simulator was used as the starting point, and the reactor's legitimate changes were designed by the authors.}
+
+%% ==========================================================================
+\section{Conclusions}\label{sec:conclusions}
+
+Retraining a monitoring model after an alarm is a decision with explicit consequences, and a Bayes-risk analysis reduces it to one threshold that contains common adaptation rules as special cases. A closed-form temporal evidence model, fused with contribution-based evidence, gives the posterior probability of a fault, and a sequential policy waits for evidence only when the prior leaves the decision open\ins{; its thresholds can be selected on training costs or derived from the costs by backward induction}. On held-out Tennessee Eastman episodes, fixed rules either masked faults or intervened after legitimate changes, and the best rule changed with the cost ratio and the base rate of faults. Across 35 economic scenarios, benchmark policies had maximum regrets of \ins{32}\del{29}--387\%, whereas BRP-TS had a maximum regret of \ins{12\%, also on a common monitor and with mis-estimated costs it remained the most robust policy}\del{9\%}. \ins{The evidence is informative only when faults and legitimate changes leave different signatures on the monitoring statistic, which held for linear PCA on the Tennessee Eastman process and the wells but not on a feedback-controlled reactor or with a saturating kernel statistic; there the calibrated layer reverted to the best fixed action. On real wells, the thresholds had to be re-tuned on labelled wells.}\del{On real offshore wells the evidence transferred; the decision required joint recalibration of noise scale and thresholds.} The decision to retrain should be designed, not improvised.
+
+Future work should calibrate the layer \ins{with few labels}\del{without labels}, learning priors, thresholds and noise scale from the \ins{largely} unlabelled alarm history of the target process\ins{, and should search for evidence that discriminates when the variability contrast is absent, such as control-performance indicators that separate set-point-driven responses from faults}. It should also \del{derive the thresholds from the sequential decision problem, with regret bounds}\ins{remove the independence approximation of the derived thresholds, place the layer on top of adaptive monitors}, and validate the layer on a plant with logged operating changes and real costs.
+
+%% ==========================================================================
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+The extended Tennessee Eastman dataset \cite{reinartz2021extended} is available from DTU Data (figshare article 13385936, CC0), and the 3W dataset \cite{vargas2026threew} from \url{https://github.com/petrobras/3W} (CC BY 4.0). \ins{The reactor data are generated by the simulator described in \cref{sec:design} and Supplementary S2.} The Python code that reproduces all results, tables and figures \del{will be deposited in a public repository upon acceptance.}\ins{is available at \url{https://github.com/etocto/retrain-or-react}, together with every intermediate result, the \LaTeX{} sources of the manuscript and, in release v1.0-rev1, the processed alarm episodes of the three data sets.}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work, the authors used Claude (Anthropic) to write the Python scripts for data preparation\ins{, simulation and analysis, and to assist in drafting the revision}. The first author executed all scripts in his own computing environment (Visual Studio Code), and all reported results, tables and figures were generated from those runs. \ins{All citations were checked against the full texts of the sources.} The authors take full responsibility for the content of the published article.
+
+\printcredits
+
+\bibliographystyle{unsrtnat}
+\bibliography{referencias}
+
+\end{document}

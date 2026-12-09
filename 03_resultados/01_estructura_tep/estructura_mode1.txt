@@ -1,0 +1,357 @@
+//
+  Additional_Meas_Labels  <dataset [32] object>
+  Mode1/
+    ModeTransition/
+      SimulationCompleted/
+        Mode1ToMode2/
+          TransitionTime10/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime20/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime30/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime40/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+        Mode1ToMode3/
+          TransitionTime20/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime30/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime40/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+        Mode1ToMode4/
+          TransitionTime10/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime20/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime30/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime40/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+        Mode1ToMode5/
+          TransitionTime10/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime20/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime30/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime40/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+        Mode1ToMode6/
+          TransitionTime20/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime30/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+          TransitionTime40/
+            additional_meas  <dataset [2000, 32] float64>
+            economic_data  <dataset [2001, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [2000, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+      SimulationStopped/
+        Mode1ToMode3/
+          TransitionTime10/
+            additional_meas  <dataset [807, 32] float64>
+            economic_data  <dataset [808, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [807, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+        Mode1ToMode6/
+          TransitionTime10/
+            additional_meas  <dataset [936, 32] float64>
+            economic_data  <dataset [937, 5] float64>
+            idv_init  <dataset [3, 28] float64>
+            processdata  <dataset [936, 54] float64>
+            setpoint_init  <dataset [3, 12] float64>
+            time_info  <dataset [1, 5] float64>
+    SingleFault/
+      SimulationCompleted/
+        IDV#  [x28: IDV1 .. IDV28]/
+          Mode1_IDVInfo_1_25/
+            Run#  [x100: Run1 .. Run100]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          Mode1_IDVInfo_1_50/
+            Run#  [x100: Run1 .. Run100]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          Mode1_IDVInfo_1_75/
+            Run#  [x100: Run1 .. Run100]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          Mode1_IDVInfo_1_100/
+            Run#  [x200: Run1 .. Run200]/
+              additional_meas  <dataset [2001, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2001, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+      SimulationStopped/
+        IDV6/
+          Mode1_IDVInfo_6_100/
+            Run#  [x200: Run1 .. Run200]/
+              additional_meas  <dataset [743, 32] float64>
+              economic_data  <dataset [743, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [743, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+    SpVariation/
+      SimulationCompleted/
+        SP#  [x12: SP1 .. SP12]/
+          tRamp_0/
+            SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_10/
+            SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_20/
+            SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_30/
+            SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_40/
+            SpMagnitude#  [x7: SpMagnitude85 .. SpMagnitude115]/
+              additional_meas  <dataset [2000, 32] float64>
+              economic_data  <dataset [2001, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [2000, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+      SimulationStopped/
+        SP5/
+          tRamp_0/
+            SpMagnitude110/
+              additional_meas  <dataset [717, 32] float64>
+              economic_data  <dataset [718, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [717, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude115/
+              additional_meas  <dataset [716, 32] float64>
+              economic_data  <dataset [717, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [716, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_10/
+            SpMagnitude110/
+              additional_meas  <dataset [742, 32] float64>
+              economic_data  <dataset [743, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [742, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude115/
+              additional_meas  <dataset [723, 32] float64>
+              economic_data  <dataset [724, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [723, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_20/
+            SpMagnitude110/
+              additional_meas  <dataset [884, 32] float64>
+              economic_data  <dataset [885, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [884, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude115/
+              additional_meas  <dataset [790, 32] float64>
+              economic_data  <dataset [791, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [790, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_30/
+            SpMagnitude110/
+              additional_meas  <dataset [1025, 32] float64>
+              economic_data  <dataset [1026, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [1025, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude115/
+              additional_meas  <dataset [886, 32] float64>
+              economic_data  <dataset [887, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [886, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_40/
+            SpMagnitude110/
+              additional_meas  <dataset [1171, 32] float64>
+              economic_data  <dataset [1172, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [1171, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude115/
+              additional_meas  <dataset [982, 32] float64>
+              economic_data  <dataset [983, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [982, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+        SP9/
+          tRamp_0/
+            SpMagnitude85/
+              additional_meas  <dataset [602, 32] float64>
+              economic_data  <dataset [603, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [602, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude90/
+              additional_meas  <dataset [604, 32] float64>
+              economic_data  <dataset [605, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [604, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude115/
+              additional_meas  <dataset [674, 32] float64>
+              economic_data  <dataset [675, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [674, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+          tRamp_10/
+            SpMagnitude85/
+              additional_meas  <dataset [782, 32] float64>
+              economic_data  <dataset [783, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [782, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+            SpMagnitude115/
+              additional_meas  <dataset [962, 32] float64>
+              economic_data  <dataset [963, 5] float64>
+              idv_init  <dataset [3, 28] float64>
+              processdata  <dataset [962, 54] float64>
+              setpoint_init  <dataset [3, 12] float64>
+              time_info  <dataset [1, 5] float64>
+  Processdata_Labels  <dataset [54] object>

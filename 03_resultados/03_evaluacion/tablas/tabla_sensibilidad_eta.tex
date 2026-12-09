@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity to the cost of waiting while an alarm is under diagnosis ($c_W=\eta\,c_F$). All policies are re-calibrated for each $\eta$. Maximum and mean regret over the 35 cells, TEP test.}
+\label{tab:eta}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & max, $\eta=1$ & mean, $\eta=1$ & max, $\eta=0.5$ & mean, $\eta=0.5$ & max, $\eta=0.25$ & mean, $\eta=0.25$ \\
+\midrule
+P0 Static & 256.8\% & 35.6\% & 263.0\% & 38.2\% & 271.4\% & 39.4\% \\
+P1 Always adapt & 387.0\% & 144.3\% & 356.9\% & 131.7\% & 343.4\% & 125.1\% \\
+P2 Freeze on alarm & 214.2\% & 48.3\% & 216.1\% & 41.4\% & 221.7\% & 37.5\% \\
+P3 MWPCA (N) & 325.5\% & 54.5\% & 331.9\% & 55.8\% & 341.5\% & 56.3\% \\
+P4 ADWIN retrain & 134.4\% & 45.5\% & 137.1\% & 48.4\% & 139.4\% & 49.7\% \\
+P5 Contribution (S) & 29.0\% & 5.9\% & 37.0\% & 8.4\% & 42.0\% & 9.4\% \\
+P6 BRP-T & 29.2\% & 3.1\% & 18.7\% & 2.3\% & 11.6\% & 1.9\% \\
+P7 BRP-TS & 9.0\% & 0.8\% & 12.9\% & 1.5\% & 14.7\% & 1.9\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

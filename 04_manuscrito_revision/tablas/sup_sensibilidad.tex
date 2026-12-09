@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\caption{Sensitivity of BRP-TS to its hyperparameters and ablations (TEP test, $\kappa=10$, $\pi_0=0.1$, thresholds fixed at the calibrated $(d_L,d_U)=(\infty,1)$).}\label{tab:sensitivity}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Variant & $J$ & $\Delta J$ (\%) & Changed (\%) \\
+\midrule
+calibrated & 0.936 & +0.0 & 0.0 \\
+prior means $\times$0.5 & 1.012 & +8.0 & 5.0 \\
+prior means $\times$2 & 0.961 & +2.6 & 5.3 \\
+prior variances $\times$0.25 & 0.946 & +1.1 & 0.3 \\
+prior variances $\times$4 & 0.940 & +0.4 & 1.3 \\
+$T_b$ grid $-$50\% & 0.934 & -0.3 & 3.3 \\
+$T_b$ grid +50\% & 1.009 & +7.8 & 4.8 \\
+common residual variance & 1.211 & +29.3 & 17.1 \\
+$\omega=0.5$ & 0.961 & +2.6 & 2.3 \\
+$\omega=0$ (no spatial evidence) & 1.117 & +19.3 & 18.3 \\
+\bottomrule
+\end{tabular*}
+\end{table}
